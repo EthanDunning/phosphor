@@ -19,7 +19,7 @@ This is a fork of [redhg's original Phosphor project](https://github.com/redhg/p
 - **Custom colors.** Name your own color classes (`"toxic": "#88ff00"`) in the module config, or create one from the class picker. Every element can then use it like `alert`.
 - **Font sizes.** Set text size in points per element (`fontSize`), or as a default for a screen, a dialog or the whole module (`defaultFontSize`). In the Creator, Text Align, Text Speed and Font Size share one row.
 - **Images reworked.** Blend modes now work as intended, with a `background` plate so the darkening modes stay visible on dark themes. Images also support alignment and a `footer` class (space above), and dialog images use the same classes.
-- **File-system screens.** Links and table rows inside a file now open their target in place instead of leaving the file browser.
+- **File-system screens.** Folders can hold **subfolders**, file contents type out like any screen, each newly opened list slides in, and links and table rows inside a file open their target in place instead of leaving the file browser.
 - **YPSILON-14 FILE SYSTEM.** *The Haunting of Ypsilon-14* rebuilt on the file-system screen: the same station data as folders, files and sortable tables. It replaces the old *Alien: Isolation* demo.
 - **Phones and tablets.** Tapping a prompt, login or table search line opens the on-screen keyboard; tapping anywhere else closes it.
 - **Sample module.** The built-in **PHOSPHOR SAMPLE MODULE** now has a working example of every feature, including a page on what's new.
@@ -77,14 +77,14 @@ On narrow screens these controls fold into a **MENU** button.
 | `Shift` + `Space` | Skip the typing animation on the current screen |
 | `Shift` + `H` | Show / hide the header |
 | `Ctrl` + `Shift` + `L` | Bypass a login (submits its first credential) |
-| `Shift` + click, or press-and-hold | The alternate action on a link, toggle or list, where the module defines one |
+| `Shift` or `Ctrl` + click (`Cmd` on a Mac), or press-and-hold | The alternate action on a link, toggle or list, where the module defines one |
 
 Shortcuts are ignored while you're typing in a prompt, login or text field. File-system screens and data tables have their own arrow-key navigation; **SUPPORT > HELP** (or the sample module's **KEYBOARD SHORTCUTS** page) lists everything.
 
 ### Built-in modules
 
 - **PHOSPHOR SAMPLE MODULE:** an interactive manual with a live example of every element and option. Start here.
-- **YPSILON-14 FILE SYSTEM:** the same Ypsilon-14 station as a file-system terminal. Items marked [A] are admin-only; the Warden can **Shift+click** (or Shift+Enter) them to open the administrator node.
+- **YPSILON-14 FILE SYSTEM:** the same Ypsilon-14 station as a file-system terminal. Items marked [A] are admin-only; the Warden can **Shift+click** or **Ctrl+click** (or Shift/Ctrl+Enter) them to open them anyway.
 - **YPSILON-14:** the original terminal from *The Haunting of Ypsilon 14*.
 
 ---
@@ -196,13 +196,23 @@ A `filesystem` screen is a self-contained file browser, inspired by the corporat
 
 - Its `link` elements become the **folders** down the left.
 - Each folder's target screen supplies the **files**: that screen's links, or the screen itself, labeled by its `title`.
-- The selected file's target supplies the **body**. The body renders like a normal screen, so text, markdown, images, tables and interactive elements all work.
+- The selected file's target supplies the **body**. The body types out like a normal screen, so text, markdown, images, tables and interactive elements all work.
+- A file that links to another `filesystem` screen is a **subfolder**: it opens in the file list, with a path bar above it. `Backspace` (or clicking the path bar) goes back up. Subfolders can nest.
 - Navigate with the arrow keys, `Enter`, `Home` / `End` and `Backspace`, or click.
 
 A link with a plain string target opens content. A link with an **array** target is a button that navigates away or runs an action:
 
 ```json
 { "type": "link", "text": "‹ LOG OUT", "target": [{ "type": "action", "action": "back" }] }
+```
+
+In the file list, a button whose chosen entry is a `link` opens that screen in place instead. Use `shiftKey` for a Warden override: a plain click shows a dialog, Shift+click or Ctrl+click opens the real file or subfolder. Anywhere `shiftKey` applies, Ctrl (or Cmd on a Mac) works the same as Shift.
+
+```json
+{ "type": "link", "text": "SYSTEM [A]", "target": [
+    { "type": "dialog", "target": "lockedDialog", "shiftKey": false },
+    { "type": "link", "target": "system", "shiftKey": true }
+] }
 ```
 
 Inside a file, a link or table row with a plain string target opens that screen in place. See `src/data/ypsilon14-filesystem.json` (YPSILON-14 FILE SYSTEM) for a complete example.

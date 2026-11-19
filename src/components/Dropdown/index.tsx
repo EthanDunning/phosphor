@@ -1,4 +1,5 @@
 import React, { FC, useEffect, useId, useRef, useState } from "react";
+import { isAltActionEvent } from "../../lib/modifierKeys";
 
 import "./style.scss";
 
@@ -115,7 +116,7 @@ const Dropdown: FC<DropdownProps> = (props) => {
                                     + (isActive ? " __dropdown__option--active" : "")
                                     + (state.className ? ` ${state.className}` : "")
                                 }
-                                onClick={(e) => handleSelect(state, e.shiftKey)}
+                                onClick={(e) => handleSelect(state, isAltActionEvent(e))}
                             >
                                 {state.text}
                             </button>

@@ -220,7 +220,9 @@
                 "Left / Right ....... switch between the folder list and the file list",
                 "Enter .............. open a folder's files, or activate a button",
                 "Home / End ......... jump to the first / last entry",
-                "Backspace / Esc .... return focus from the file list to the folder list",
+                "Right / Enter ...... open a highlighted subfolder",
+                "Backspace / Esc .... up out of a subfolder, then back to the folder list",
+                "Shift/Ctrl+Enter ... the alternate version of a button (or click)",
                 "",
                 {
                     "type": "text",
@@ -239,9 +241,9 @@
                     "className": "system",
                     "text": "[MOUSE]"
                 },
-                "Shift + click ...... alternate action on a link, toggle, or list,",
+                "Shift/Ctrl + click . alternate action on a link, toggle, or list,",
                 "                     where the module defines one",
-                "Press and hold ..... same as Shift + click, for touch screens",
+                "Press and hold ..... same as Shift/Ctrl + click, for touch screens",
                 "Tap a prompt ....... opens the phone keyboard (tap elsewhere to close)",
                 "",
                 {
@@ -1162,6 +1164,8 @@
                 "    - that target's own link elements are the files, or",
                 "    - if the target has no links, the target itself is one file",
                 "- the selected file's target supplies the CONTENT (bottom right)",
+                "- a file that links to another \"filesystem\" screen is a SUBFOLDER:",
+                "  it opens in the file list, with a path bar to go back up",
                 "",
                 {
                     "type": "text",
@@ -1181,6 +1185,10 @@
                 "- buttons: a folder or file whose target is an ARRAY navigates or",
                 "  runs an action instead of opening content, e.g.",
                 "  \"target\": [ { \"type\": \"action\", \"action\": \"back\" } ]",
+                "- a FILE button whose chosen target is a screen opens it in place,",
+                "  so a shiftKey entry makes a Warden override: a dialog on click,",
+                "  the real file (or subfolder) on SHIFT+click",
+                "- typing: file contents type out line by line, like any screen",
                 "- back links: a link pointing back at the file system screen itself",
                 "  is hidden, so a converted screen's \"< BACK\" link is not listed",
                 "- content: file bodies render the same elements a normal screen",
@@ -1248,11 +1256,67 @@
             "content": [
                 { "type": "text", "className": "system", "text": "CREW ROSTER" },
                 "Two crew are quartered on this deck. Records are current as of the",
-                "last synchronization.",
+                "last synchronization. ARCHIVE is a subfolder; SEALED RECORD is",
+                "locked (SHIFT+ or CTRL+click it to open it anyway).",
                 "",
                 { "type": "link", "text": "MORLEY, D.", "target": "fs-person-a" },
                 { "type": "link", "text": "CHEN, R.", "target": "fs-person-b" },
+                { "type": "link", "text": "ARCHIVE", "target": "fs-archive" },
+                {
+                    "type": "link",
+                    "text": "SEALED RECORD [A]",
+                    "target": [
+                        { "type": "dialog", "target": "fsLockedDialog", "shiftKey": false },
+                        { "type": "link", "target": "fs-sealed", "shiftKey": true }
+                    ]
+                },
                 { "type": "link", "text": "< BACK TO ROOT", "target": "file-system-demo" }
+            ]
+        },
+        {
+            "id": "fs-archive",
+            "type": "filesystem",
+            "title": "ARCHIVE",
+            "content": [
+                { "type": "text", "className": "system", "text": "PERSONNEL ARCHIVE" },
+                "Former crew. This is a \"filesystem\" screen linked from a file list,",
+                "so it opens here as a subfolder. BACKSPACE or the path bar goes up.",
+                { "type": "link", "text": "VOSS, K.", "target": "fs-archive-a" },
+                { "type": "link", "text": "OYELARAN, T.", "target": "fs-archive-b" }
+            ]
+        },
+        {
+            "id": "fs-archive-a",
+            "type": "screen",
+            "title": "FILE: VOSS, K.",
+            "content": [
+                "ROLE......... ENGINEER",
+                "STATUS....... TRANSFERRED",
+                "",
+                "Reassigned to the outer relay after the last rotation."
+            ]
+        },
+        {
+            "id": "fs-archive-b",
+            "type": "screen",
+            "title": "FILE: OYELARAN, T.",
+            "content": [
+                "ROLE......... PILOT",
+                "STATUS....... RETIRED",
+                "",
+                "Logged 4,100 hours on the station shuttle."
+            ]
+        },
+        {
+            "id": "fs-sealed",
+            "type": "screen",
+            "title": "SEALED RECORD",
+            "content": [
+                { "type": "text", "className": "alert", "text": "SEALED RECORD // OVERRIDE ACCEPTED" },
+                "",
+                "You SHIFT+clicked a locked file. Its target array has a dialog for",
+                "a plain click and a { \"type\": \"link\", \"shiftKey\": true } entry,",
+                "which opens the file right here instead of leaving the file system."
             ]
         },
         {
@@ -2069,7 +2133,8 @@
                 "- Class names combine: \"alert small center\"",
                 "- Font sizes per element, screen, dialog or the whole module",
                 "- Custom color classes you name yourself (\"toxic\", \"violet\", ...)",
-                "- File-system screens: links and table rows open files in place",
+                "- File-system screens: subfolders, typed file contents, and links",
+                "  and table rows that open files in place",
                 "- YPSILON-14 FILE SYSTEM: Ypsilon-14 rebuilt on the file-system screen",
                 "- Phones and tablets: tap a prompt, login or QUERY line to type",
                 "",
@@ -2824,6 +2889,14 @@
         }
     ],
     "dialogs": [
+        {
+            "id": "fsLockedDialog",
+            "type": "alert",
+            "content": [
+                "ACCESS DENIED",
+                "This record is sealed. (SHIFT+ or CTRL+click to override.)"
+            ]
+        },
         {
             "id": "imageDialog",
             "type": "alert",

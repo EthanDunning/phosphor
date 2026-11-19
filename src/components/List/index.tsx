@@ -1,4 +1,5 @@
 import React, { FC, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { isAltActionEvent } from "../../lib/modifierKeys";
 
 import "./style.scss";
 
@@ -122,7 +123,7 @@ const List: FC<ListProps> = (props) => {
         if (Date.now() - lastLongPressAtRef.current < 750) {
             return;
         }
-        advanceAndNotify(e.shiftKey);
+        advanceAndNotify(isAltActionEvent(e));
     }, [advanceAndNotify]);
 
     useEffect(() => handleRendered());

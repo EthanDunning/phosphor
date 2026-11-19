@@ -1,4 +1,5 @@
 import React, { FC, useCallback, useEffect, useRef, useState } from "react";
+import { isAltActionEvent } from "../../lib/modifierKeys";
 
 import "./style.scss";
 
@@ -101,7 +102,7 @@ const Toggle: FC<ToggleProps> = (props) => {
         if (Date.now() - lastLongPressAtRef.current < 750) {
             return;
         }
-        advanceAndNotify(e.shiftKey);
+        advanceAndNotify(isAltActionEvent(e));
     }, [advanceAndNotify]);
 
     // this should fire on mount/update

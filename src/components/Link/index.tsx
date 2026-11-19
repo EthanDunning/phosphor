@@ -1,4 +1,5 @@
 import React, { FC, useEffect, useRef } from "react";
+import { isAltActionEvent } from "../../lib/modifierKeys";
 
 import "./style.scss";
 
@@ -77,7 +78,7 @@ const Link: FC<LinkProps> = (props) => {
             return;
         }
 
-        onClick && onClick(target, e.shiftKey);
+        onClick && onClick(target, isAltActionEvent(e));
     };
     const handleRendered = () => (onRendered && onRendered());
 
@@ -90,7 +91,7 @@ const Link: FC<LinkProps> = (props) => {
     return (
         <span
             className={css}
-            title={hasShiftTarget ? "Shift-click or press and hold for alternate action" : undefined}
+            title={hasShiftTarget ? "Shift/Ctrl-click or press and hold for alternate action" : undefined}
             onClick={handleClick}
             onMouseEnter={onHover}
             onPointerDown={handlePointerDown}

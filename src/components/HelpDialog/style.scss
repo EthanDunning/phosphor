@@ -1,32 +1,70 @@
 // SUPPORT > [HELP]. The overlay, box, header and buttons come from
-// .modules-panel / .feedback-dialog; only the shortcut list lives here.
+// .modules-panel / .feedback-dialog; the paged shortcut list lives here.
 .help-dialog {
     &__box {
         width: min(760px, 100%);
-    }
+        // a fixed height, so the body has a definite size to fill with pages
+        height: min(640px, calc(100dvh - 32px));
 
-    &__body {
-        min-height: 0;
-        overflow: auto;
-        padding: 0.35rem 0.5rem 0.5rem;
-        // two columns of groups when there's room
-        columns: 2 22rem;
-        column-gap: 1.5rem;
+        // phones: use the whole screen, so fewer pages
+        @media (max-width: 600px) {
+            height: calc(100dvh - 32px);
+        }
     }
 
     &__note {
-        column-span: all;
-        margin: 0 0 0.5rem;
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 0.35rem 0.5rem 0;
         font-size: 0.85em;
         opacity: 0.8;
     }
 
+    // never scrolls sideways: groups that don't fit go on the next page
+    &__body {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        margin: 0.5rem 0.5rem 0;
+        overflow: hidden;
+        touch-action: pan-y;
+    }
+
+    &__page {
+        display: grid;
+        height: 100%;
+        align-items: start;
+        animation: help-dialog-page-in 0.18s ease-out;
+    }
+
+    &__column {
+        min-width: 0;
+        // only when one group alone is taller than the page
+        max-height: 100%;
+        overflow-y: auto;
+    }
+
+    // invisible copy of every group at the column width, for measuring
+    &__measure {
+        position: absolute;
+        top: 0;
+        left: 0;
+        visibility: hidden;
+        pointer-events: none;
+        max-height: none;
+        overflow: visible;
+    }
+
+    // em, not rem: the app's rem is the 36px terminal size
     &__group {
-        break-inside: avoid;
-        margin-bottom: 0.65rem;
+        margin-bottom: 0.75em;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
 
         h3 {
-            margin: 0 0 0.15rem;
+            margin: 0 0 0.2em;
             font-size: 0.85em;
             font-weight: normal;
             letter-spacing: 0.08em;
@@ -55,5 +93,57 @@
             margin: 0;
             opacity: 0.9;
         }
+    }
+
+    // narrow columns (phones): the keys sit above their description
+    &__column.is-narrow &__row {
+        display: block;
+        padding: 0.1rem 0;
+
+        dt {
+            white-space: normal;
+        }
+
+        dd {
+            padding-left: 0.75em;
+        }
+    }
+
+    &__actions {
+        flex: 0 0 auto;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    &__nav {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        margin-right: auto;
+    }
+
+    &__page-count {
+        min-width: 3.5em;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    &__close {
+        margin-left: auto;
+    }
+}
+
+@keyframes help-dialog-page-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .help-dialog__page {
+        animation: none;
     }
 }

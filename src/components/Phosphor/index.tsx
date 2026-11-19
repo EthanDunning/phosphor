@@ -1,4 +1,5 @@
 import React, { Component, ReactElement, Suspense } from "react";
+import { isAltActionEvent } from "../../lib/modifierKeys";
 
 // css
 import "./style.scss";
@@ -70,7 +71,61 @@ interface AppState {
     alienItemIndex: number; // which sub-section is highlighted (top-right list)
     alienColumn: "folders" | "items"; // which list the keyboard currently drives
     alienOpenScreenId: string | null; // a screen a link opened in the body (not a listed file)
+    alienFolderPath: AlienPathEntry[]; // subfolders opened inside the selected folder, outermost first
 }
+
+// a subfolder opened inside a file-system folder (a "filesystem" screen)
+interface AlienPathEntry {
+    id: string;
+    label: string;
+}
+
+// one entry of the file list (top right) of a file-system screen
+interface AlienItem {
+    label: string;
+    content: Screen | null; // a file: shown in the body
+    link: any; // the link it came from (a button when its target is an array)
+    folder: Screen | null; // a subfolder: opens in the list
+}
+
+interface AlienFileBodyProps {
+    elements: any[];
+    renderStatic: (element: any, index: number) => ReactElement | null;
+    renderActive: (element: any, index: number, onDone: () => void) => ReactElement | null;
+}
+
+// Types a file's elements out one after another, like a classic screen, and
+// leaves the finished ones interactive. Keyed by the file, so opening another
+// file starts over.
+const AlienFileBody = ({ elements, renderStatic, renderActive }: AlienFileBodyProps) => {
+    const [step, setStep] = React.useState(0);
+    const advance = React.useCallback((index: number) => {
+        setStep((current) => (current === index ? current + 1 : current));
+    }, []);
+    const active = { animated: false };
+    const nodes = elements.map((element, index) => {
+        if (index < step) {
+            return renderStatic(element, index);
+        }
+        if (index === step) {
+            const node = renderActive(element, index, () => advance(index));
+            if (node) {
+                active.animated = true;
+                return <div className="active" key={`active-${index}`}>{node}</div>;
+            }
+            return renderStatic(element, index);
+        }
+        return null;
+    });
+    const activeAnimated = active.animated;
+    // elements with nothing to animate are done straight away
+    React.useEffect(() => {
+        if (step < elements.length && !activeAnimated) {
+            advance(step);
+        }
+    }, [step, elements.length, activeAnimated, advance]);
+    return <>{nodes}</>;
+};
 
 // Supported terminal interface skins. "classic" is the original Phosphor
 // presentation; new skins (e.g. "alien") can be added here and gated behind
@@ -263,6 +318,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
             alienItemIndex: 0,
             alienColumn: "folders",
             alienOpenScreenId: null,
+            alienFolderPath: [],
         };
 
         this._changeScreen = this._changeScreen.bind(this);
@@ -592,7 +648,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
                     return;
                 }
                 e.preventDefault();
-                this._activateAlienSelection(e.shiftKey);
+                this._activateAlienSelection(isAltActionEvent(e));
                 break;
 
             default:
@@ -613,7 +669,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
         }
 
         const folderIndex = Math.max(0, Math.min(folders.length - 1, this.state.alienSelectedIndex));
-        const items = this._getAlienItems(folders[folderIndex]);
+        const items = this._getCurrentAlienItems(folders, folderIndex);
         const itemIndex = Math.max(0, Math.min(items.length - 1, this.state.alienItemIndex));
         const column = this.state.alienColumn;
 
@@ -644,6 +700,8 @@ class Phosphor extends Component<PhosphorProps, AppState> {
                 e.preventDefault();
                 if (column === "folders" && items.length) {
                     this._setAlienColumn("items");
+                } else if (column === "items" && items[itemIndex] && items[itemIndex].folder) {
+                    this._activateAlienItem(itemIndex);
                 }
                 break;
 
@@ -652,9 +710,9 @@ class Phosphor extends Component<PhosphorProps, AppState> {
                 // content folder opens its sub-section list, a content item selects
                 e.preventDefault();
                 if (column === "items") {
-                    this._activateAlienItem(itemIndex, e.shiftKey);
+                    this._activateAlienItem(itemIndex, isAltActionEvent(e));
                 } else if (this._isAlienButton(folders[folderIndex])) {
-                    this._activateAlienFolder(folderIndex, e.shiftKey);
+                    this._activateAlienFolder(folderIndex, isAltActionEvent(e));
                 } else if (items.length) {
                     this._setAlienColumn("items");
                 }
@@ -663,18 +721,20 @@ class Phosphor extends Component<PhosphorProps, AppState> {
             case "ArrowLeft":
             case "Left":
                 e.preventDefault();
-                if (column === "items") {
+                if (column === "items" && !this._leaveAlienSubfolder()) {
                     this._setAlienColumn("folders");
                 }
                 break;
 
             case "Backspace":
             case "Escape":
-                // return focus from the sub-section list to the folder list;
-                // leaving the terminal is author-driven (e.g. a LOG OUT button)
+                // up out of a subfolder, then from the file list back to the
+                // folders; leaving the terminal is author-driven (a LOG OUT button)
                 if (column === "items") {
                     e.preventDefault();
-                    this._setAlienColumn("folders");
+                    if (!this._leaveAlienSubfolder()) {
+                        this._setAlienColumn("folders");
+                    }
                 }
                 break;
 
@@ -745,7 +805,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
     // The list of sub-sections shown top-right for a selected folder. Each item
     // is either a content page (opens in the body) or a button (`link` set, no
     // content). A button folder has no sub-sections.
-    private _getAlienItems(folderElement: any): { label: string; content: Screen | null; link: any }[] {
+    private _getAlienItems(folderElement: any): AlienItem[] {
         if (this._isAlienButton(folderElement)) {
             return [];
         }
@@ -755,6 +815,12 @@ class Phosphor extends Component<PhosphorProps, AppState> {
             return [];
         }
 
+        return this._getAlienItemsForScreen(target, this._stripFolderLabel(folderElement?.text || ""));
+    }
+
+    // The file list for a folder's target screen: each link is a file, a
+    // subfolder (a link to another "filesystem" screen) or a button.
+    private _getAlienItemsForScreen(target: Screen, folderLabel: string): AlienItem[] {
         const content = Array.isArray(target.content) ? target.content : [];
         // Links that navigate back to the current file-system screen are dropped
         // — on converted modules those are just "< BACK" buttons and shouldn't
@@ -769,15 +835,19 @@ class Phosphor extends Component<PhosphorProps, AppState> {
         if (!links.length) {
             const label = (typeof target.title === "string" && target.title.trim().length)
                 ? target.title
-                : this._stripFolderLabel(folderElement?.text || "");
-            return [{ label, content: target, link: null }];
+                : folderLabel;
+            return [{ label, content: target, link: null, folder: null }];
         }
 
-        const items = links.map((link) => ({
-            label: this._stripFolderLabel(link.text || ""),
-            content: this._isAlienButton(link) ? null : this._resolveLinkTargetScreen(link),
-            link,
-        }));
+        const items: AlienItem[] = links.map((link) => {
+            const folder = this._getAlienSubfolder(link);
+            return {
+                label: this._stripFolderLabel(link.text || ""),
+                content: this._isAlienButton(link) || folder ? null : this._resolveLinkTargetScreen(link),
+                link,
+                folder,
+            };
+        });
 
         // If the target screen also carries non-link information (text, images,
         // etc.), surface it as a leading "file" named after the folder so nothing
@@ -791,7 +861,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
         });
 
         if (hasInfo) {
-            const infoLabel = this._stripFolderLabel(folderElement?.text || "")
+            const infoLabel = folderLabel
                 || (typeof target.title === "string" ? target.title : "")
                 || "INFO";
             const infoScreen = {
@@ -799,10 +869,123 @@ class Phosphor extends Component<PhosphorProps, AppState> {
                 type: ScreenType.Static,
                 content: nonLinkContent,
             } as Screen;
-            items.unshift({ label: infoLabel, content: infoScreen, link: null });
+            items.unshift({ label: infoLabel, content: infoScreen, link: null, folder: null });
         }
 
         return items;
+    }
+
+    // A plain link to another file-system screen opens it as a subfolder.
+    private _getAlienSubfolder(link: any): Screen | null {
+        if (!link || this._isAlienButton(link)) {
+            return null;
+        }
+        const screen = this._resolveLinkTargetScreen(link);
+        return screen && this._isFolderScreen(screen) && screen.id !== this.state.activeScreenId ? screen : null;
+    }
+
+    // The file list shown top right: the selected folder's, or the innermost
+    // open subfolder's.
+    private _getCurrentAlienItems(
+        folders: any[] = this._getAlienFolders(),
+        folderIndex: number = this.state.alienSelectedIndex,
+        path: AlienPathEntry[] = this.state.alienFolderPath,
+    ): AlienItem[] {
+        if (path.length) {
+            const entry = path[path.length - 1];
+            const screen = this._getScreen(entry.id);
+            if (screen) {
+                return this._getAlienItemsForScreen(screen, entry.label);
+            }
+        }
+        const folder = folders[Math.max(0, Math.min(folders.length - 1, folderIndex))];
+        return folder ? this._getAlienItems(folder) : [];
+    }
+
+    // Does a link (string or array target) point at this screen?
+    private _linkTargetsScreen(link: any, screenId: string): boolean {
+        if (!link) {
+            return false;
+        }
+        if (typeof link.target === "string") {
+            return link.target === screenId;
+        }
+        return Array.isArray(link.target) && link.target.some((entry: any) => entry && entry.target === screenId);
+    }
+
+    // Open a "filesystem" screen as a subfolder of the list being shown. A
+    // folder already on the path (or the file system itself) goes back up to it.
+    private _enterAlienSubfolder(screen: Screen, label?: string): boolean {
+        if (!this._isAlienFolderScreen()) {
+            return false;
+        }
+        const path = this.state.alienFolderPath;
+        if (screen.id === this.state.activeScreenId) {
+            this.setState({ alienFolderPath: [], alienColumn: "folders", alienOpenScreenId: null });
+            return true;
+        }
+        const existing = path.findIndex((entry) => entry.id === screen.id);
+        if (existing >= 0) {
+            this.setState({ alienFolderPath: path.slice(0, existing + 1), alienItemIndex: 0, alienColumn: "items", alienOpenScreenId: null });
+            return true;
+        }
+        const title = typeof screen.title === "string" && screen.title.trim().length ? screen.title.trim() : "";
+        const nextLabel = title || this._stripFolderLabel(label || "") || screen.id.toUpperCase();
+        void this._playCharScroll(true);
+        this.setState({
+            alienFolderPath: [...path, { id: screen.id, label: nextLabel }],
+            alienItemIndex: 0,
+            alienColumn: "items",
+            alienOpenScreenId: null,
+        });
+        return true;
+    }
+
+    // Back up one subfolder, highlighting the folder we came out of.
+    private _leaveAlienSubfolder(): boolean {
+        const path = this.state.alienFolderPath;
+        if (!path.length) {
+            return false;
+        }
+        const left = path[path.length - 1];
+        const parentPath = path.slice(0, -1);
+        const parentItems = this._getCurrentAlienItems(undefined, undefined, parentPath);
+        const index = parentItems.findIndex((item) => (item.folder && item.folder.id === left.id) || this._linkTargetsScreen(item.link, left.id));
+        void this._playCharScroll(true);
+        this.setState({
+            alienFolderPath: parentPath,
+            alienItemIndex: Math.max(0, index),
+            alienColumn: "items",
+            alienOpenScreenId: null,
+        });
+        return true;
+    }
+
+    // What a highlighted subfolder shows in the body: its contents.
+    private _getAlienFolderListing(item: AlienItem): Screen | null {
+        if (!item.folder) {
+            return null;
+        }
+        const folder = item.folder;
+        const entries = this._getAlienItemsForScreen(folder, item.label);
+        const line = (key: string, text: string, className?: string): any => ({
+            id: `${folder.id}:__listing__:${key}`,
+            type: ScreenDataType.Text,
+            text,
+            className,
+            state: ScreenDataState.Ready,
+        });
+        return {
+            id: `${folder.id}:__listing__`,
+            type: ScreenType.Static,
+            content: [
+                line("title", `${item.label}/`, "system"),
+                line("gap", ""),
+                ...entries.map((entry, index) => line(String(index), `  ${entry.label}${entry.folder ? "/" : ""}`)),
+                line("gap2", ""),
+                line("hint", "ENTER or click to open.", "small"),
+            ],
+        } as Screen;
     }
 
     // A link is "back to the current screen" when it targets the active
@@ -815,14 +998,72 @@ class Phosphor extends Component<PhosphorProps, AppState> {
         return !!target && !!this.state.activeScreenId && target.id === this.state.activeScreenId;
     }
 
-    // Render a file's content in the body pane using the real element components,
-    // so it supports everything a classic screen does: text class names
-    // (alert/notice/system/…), markdown, images, and interactive elements.
-    private _renderAlienFileContent(contentScreen: Screen | null): (ReactElement | null)[] | null {
-        if (!contentScreen || !Array.isArray(contentScreen.content)) {
+    // A file's content is rendered in the body pane with the real element
+    // components (AlienFileBody types it out, then these finished versions stay),
+    // so it supports everything a classic screen does: class names, markdown,
+    // images and interactive elements.
+    private _renderAlienActiveElement(element: any, key: number, screen: Screen, onDone: () => void): ReactElement | null {
+        if (!element) {
             return null;
         }
-        return contentScreen.content.map((element, index) => this._renderAlienFileElement(element, index));
+        const autocomplete = this.state.skipTextAnimation;
+        const teletype = (text: string, className: string | undefined, markdown = false) => (
+            <Teletype
+                key={key}
+                text={text || ""}
+                markdown={markdown}
+                onComplete={onDone}
+                onNewLine={this._handleTeletypeNewLine}
+                onCharDrawn={this._handleTeletypeCharDrawn}
+                autocomplete={autocomplete}
+                className={className}
+                speed={this._getResolvedTextSpeed(element, screen)}
+            />
+        );
+
+        switch (element.type) {
+            case ScreenDataType.Text:
+                return teletype(element.text, element.className, true);
+            case ScreenDataType.Link:
+                return this._isBackToCurrentLink(element) ? null : teletype(element.text, element.className);
+            case ScreenDataType.Prompt:
+                return teletype(element.prompt, element.className);
+            case ScreenDataType.Login:
+                return teletype(element.usernamePrompt, element.className);
+            case ScreenDataType.Toggle:
+            case ScreenDataType.List:
+            case ScreenDataType.Dropdown:
+                return teletype(this._getCyclerText(element.states), this._getCyclerClassName(element.className, element.states));
+            case ScreenDataType.Table:
+                return (
+                    <DataTable
+                        key={key}
+                        {...this._getTableProps(element)}
+                        printing={true}
+                        speed={typeof element.speed === "number" ? element.speed : undefined}
+                        autocomplete={autocomplete}
+                        onComplete={onDone}
+                        onLineDrawn={this._handleTableLineDrawn}
+                    />
+                );
+            case ScreenDataType.Bitmap:
+                return (
+                    <Bitmap
+                        key={key}
+                        className={element.className || ""}
+                        src={element.src}
+                        alt={element.alt}
+                        animated={element.animated}
+                        scale={element.scale}
+                        fillWidth={element.fillWidth}
+                        background={element.background}
+                        autocomplete={autocomplete}
+                        onComplete={onDone}
+                    />
+                );
+            default:
+                return null;
+        }
     }
 
     private _renderAlienFileElement(element: any, key: number): ReactElement | null {
@@ -945,6 +1186,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
             alienItemIndex: 0,
             alienColumn: "folders",
             alienOpenScreenId: null,
+            alienFolderPath: [],
         });
     }
 
@@ -959,6 +1201,21 @@ class Phosphor extends Component<PhosphorProps, AppState> {
             return false;
         }
 
+        const target = this._getScreen(targetId);
+        // another file-system screen opens as a subfolder
+        if (target && this._isFolderScreen(target)) {
+            const fromList = this._getCurrentAlienItems().find((item) => item.folder && item.folder.id === targetId);
+            return this._enterAlienSubfolder(target, fromList ? fromList.label : undefined);
+        }
+
+        // a file in the list being shown
+        const current = this._getCurrentAlienItems();
+        const currentIndex = current.findIndex((item) => !!item.content && item.content.id === targetId);
+        if (currentIndex >= 0) {
+            this.setState({ alienItemIndex: currentIndex, alienColumn: "items", alienOpenScreenId: null });
+            return true;
+        }
+
         const folders = this._getAlienFolders();
         for (let folderIndex = 0; folderIndex < folders.length; folderIndex++) {
             const items = this._getAlienItems(folders[folderIndex]);
@@ -969,13 +1226,13 @@ class Phosphor extends Component<PhosphorProps, AppState> {
                     alienItemIndex: itemIndex,
                     alienColumn: "items",
                     alienOpenScreenId: null,
+                    alienFolderPath: [],
                 });
                 return true;
             }
         }
 
-        const screen = this._getScreen(targetId);
-        if (!screen || this._isFolderScreen(screen)) {
+        if (!target) {
             return false;
         }
         this.setState({ alienOpenScreenId: targetId });
@@ -985,8 +1242,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
     // Select an item (top-right list). Re-types the body with that item's content.
     private _selectAlienItem(index: number, playSound = false): void {
         const folders = this._getAlienFolders();
-        const folder = folders[this.state.alienSelectedIndex];
-        const items = folder ? this._getAlienItems(folder) : [];
+        const items = this._getCurrentAlienItems(folders);
         if (!items.length) {
             return;
         }
@@ -1011,8 +1267,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
     private _setAlienColumn(column: "folders" | "items"): void {
         if (column === "items") {
             const folders = this._getAlienFolders();
-            const folder = folders[this.state.alienSelectedIndex];
-            const items = folder ? this._getAlienItems(folder) : [];
+            const items = this._getCurrentAlienItems(folders);
             if (!items.length) {
                 return;
             }
@@ -1036,7 +1291,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
         }
 
         if (this._isAlienButton(folder)) {
-            this._handleLinkClick(folder.target, shiftKey);
+            this._handleLinkClick(folder.target, shiftKey, false);
             return;
         }
 
@@ -1046,14 +1301,33 @@ class Phosphor extends Component<PhosphorProps, AppState> {
     // Activate a sub-section: a button navigates/acts; a content item selects.
     private _activateAlienItem(index: number, shiftKey = false): void {
         const folders = this._getAlienFolders();
-        const folder = folders[this.state.alienSelectedIndex];
-        const items = folder ? this._getAlienItems(folder) : [];
+        const items = this._getCurrentAlienItems(folders);
         const item = items[index];
         if (!item) {
             return;
         }
 
+        if (item.folder) {
+            this._enterAlienSubfolder(item.folder, item.label);
+            return;
+        }
+
         if (item.link && this._isAlienButton(item.link)) {
+            // a button whose (shift) target is a screen, e.g. an [A] item the
+            // Warden unlocks with Shift, opens it right here instead of leaving
+            const picked = this._pickLinkTarget(item.link.target, shiftKey);
+            const screen = picked && picked.type === "link" && typeof picked.target === "string"
+                ? this._getScreen(picked.target)
+                : null;
+            if (screen) {
+                void this._playCharEnter(true);
+                if (this._isFolderScreen(screen)) {
+                    this._enterAlienSubfolder(screen, item.label);
+                } else {
+                    this.setState({ alienItemIndex: index, alienColumn: "items", alienOpenScreenId: screen.id });
+                }
+                return;
+            }
             this._handleLinkClick(item.link.target, shiftKey);
             return;
         }
@@ -1098,11 +1372,12 @@ class Phosphor extends Component<PhosphorProps, AppState> {
 
         const folderIndex = Math.max(0, Math.min(folders.length - 1, this.state.alienSelectedIndex));
         const selectedFolder = folders[folderIndex] || null;
-        const items = selectedFolder ? this._getAlienItems(selectedFolder) : [];
+        const items = this._getCurrentAlienItems(folders, folderIndex);
+        const path = this.state.alienFolderPath;
         const itemIndex = Math.max(0, Math.min(items.length - 1, this.state.alienItemIndex));
         const selectedItem = items[itemIndex] || null;
         const openScreen = this.state.alienOpenScreenId ? (this._getScreen(this.state.alienOpenScreenId) || null) : null;
-        const bodyScreen = openScreen || (selectedItem ? selectedItem.content : null);
+        const bodyScreen = openScreen || (selectedItem ? (selectedItem.content || this._getAlienFolderListing(selectedItem)) : null);
         const bodyKey = bodyScreen
             ? `body:${bodyScreen.id}`
             : `empty:${folderIndex}:${itemIndex}`;
@@ -1123,7 +1398,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
                             <div
                                 key={folder.id}
                                 className={className}
-                                onClick={(event) => this._activateAlienFolder(index, event.shiftKey)}
+                                onClick={(event) => this._activateAlienFolder(index, isAltActionEvent(event))}
                             >
                                 <span className="phosphor-alien__folder-label">
                                     {this._stripFolderLabel(folder.text || "")}
@@ -1134,20 +1409,37 @@ class Phosphor extends Component<PhosphorProps, AppState> {
                 </div>
 
                 <div className="phosphor-alien__detail">
-                    <div className={["phosphor-alien__items", !foldersFocused ? "is-focused" : null].filter(Boolean).join(" ")}>
+                    <div
+                        className={["phosphor-alien__items", !foldersFocused ? "is-focused" : null].filter(Boolean).join(" ")}
+                        key={`items:${folderIndex}:${path.map((entry) => entry.id).join("/")}`}
+                    >
+                        {path.length > 0 && (
+                            <div
+                                className="phosphor-alien__path"
+                                title="Back (Backspace)"
+                                onClick={() => this._leaveAlienSubfolder()}
+                            >
+                                <span className="phosphor-alien__path-up" aria-hidden="true">{"\u25C4"}</span>
+                                <span className="phosphor-alien__path-label">
+                                    {[this._stripFolderLabel(selectedFolder?.text || ""), ...path.map((entry) => entry.label)].filter(Boolean).join(" / ")}
+                                </span>
+                            </div>
+                        )}
                         {items.map((item, index) => {
                             const className = [
                                 "phosphor-alien__item",
                                 index === itemIndex ? "is-selected" : null,
                                 item.link && this._isAlienButton(item.link) ? "is-button" : null,
+                                item.folder ? "is-folder" : null,
                             ].filter(Boolean).join(" ");
                             return (
                                 <div
                                     key={index}
                                     className={className}
-                                    onClick={(event) => this._activateAlienItem(index, event.shiftKey)}
+                                    onClick={(event) => this._activateAlienItem(index, isAltActionEvent(event))}
                                 >
                                     {item.label}
+                                    {item.folder && <span className="phosphor-alien__item-dir" aria-hidden="true">/</span>}
                                 </div>
                             );
                         })}
@@ -1157,7 +1449,13 @@ class Phosphor extends Component<PhosphorProps, AppState> {
                         className={["phosphor-alien__detail-body", bodyScreen && parseFontSize(bodyScreen.defaultFontSize) !== undefined ? getFontSizeClassName(bodyScreen.defaultFontSize) : null].filter(Boolean).join(" ")}
                         key={bodyKey}
                     >
-                        {this._renderAlienFileContent(bodyScreen)}
+                        {bodyScreen && Array.isArray(bodyScreen.content) && (
+                            <AlienFileBody
+                                elements={bodyScreen.content}
+                                renderStatic={(element, index) => this._renderAlienFileElement(element, index)}
+                                renderActive={(element, index, onDone) => this._renderAlienActiveElement(element, index, bodyScreen, onDone)}
+                            />
+                        )}
                     </div>
                 </div>
             </div>
@@ -1693,6 +1991,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
             alienItemIndex: 0,
             alienColumn: "folders",
             alienOpenScreenId: null,
+            alienFolderPath: [],
         }, () => {
             this._activateScreen();
             this._notifyScriptScreenChanged(activeScreen);
@@ -1726,6 +2025,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
             alienItemIndex: 0,
             alienColumn: "folders",
             alienOpenScreenId: null,
+            alienFolderPath: [],
         }, () => {
             this._notifyScriptScreenChanged(restoredScreen.id);
 
@@ -2881,6 +3181,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
             alienItemIndex: 0,
             alienColumn: "folders",
             alienOpenScreenId: null,
+            alienFolderPath: [],
         }, () => {
             this._activateScreen();
             this._notifyScriptScreenChanged(targetScreen);
@@ -3575,23 +3876,31 @@ class Phosphor extends Component<PhosphorProps, AppState> {
         // }
     }
 
-    private _handleLinkClick(target: string | any[], shiftKey: boolean): void {
+    // The entry of a LinkTarget array that applies: an explicit shiftKey match,
+    // then an entry without shiftKey.
+    private _pickLinkTarget(target: any[], shiftKey: boolean): any {
+        const linkTargets = Array.isArray(target) ? target.filter((element) => element && typeof element === "object") : [];
+        return linkTargets.find((element) => {
+            return typeof element.shiftKey === "boolean" && element.shiftKey === shiftKey;
+        }) || linkTargets.find((element) => typeof element.shiftKey !== "boolean") || null;
+    }
+
+    // inPlace: inside a file system, open screens there (files in the body,
+    // "filesystem" screens as subfolders) instead of navigating away. The
+    // folder column's buttons pass false.
+    private _handleLinkClick(target: string | any[], shiftKey: boolean, inPlace = true): void {
         void this._playCharEnter(true);
 
         // if it's a string, it's a screen (or a file of the open file system)
         if (typeof target === "string") {
-            if (!this._openAlienFile(target)) {
+            if (!(inPlace && this._openAlienFile(target))) {
                 this._changeScreen(target);
             }
             return;
         }
 
-        // otherwise, it's a LinkTarget array.
-        // Prefer an explicit shiftKey match, then fall back to entries without shiftKey.
-        const linkTargets = target as any[];
-        const linkTarget = linkTargets.find((element) => {
-            return typeof element.shiftKey === "boolean" && element.shiftKey === shiftKey;
-        }) || linkTargets.find((element) => typeof element.shiftKey !== "boolean") || null;
+        // otherwise, it's a LinkTarget array
+        const linkTarget = this._pickLinkTarget(target as any[], shiftKey);
         if (linkTarget) {
             // perform the appropriate action based on type
             // TODO: type-check the object
@@ -3601,7 +3910,9 @@ class Phosphor extends Component<PhosphorProps, AppState> {
             }
 
             if (linkTarget.type === "link") {
-                this._changeScreen(linkTarget.target);
+                if (!(inPlace && typeof linkTarget.target === "string" && this._openAlienFile(linkTarget.target))) {
+                    this._changeScreen(linkTarget.target);
+                }
                 return;
             }
 

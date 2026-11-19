@@ -297,6 +297,54 @@
     // The sub-section ("file name") list always renders every row at full height
     // and never scrolls; only the content body below it scrolls.
     flex: 0 0 auto;
+    // re-keyed per folder / subfolder, so each newly opened list slides in
+    animation: phosphor-alien-list-in 0.2s ease-out;
+}
+
+@keyframes phosphor-alien-list-in {
+    from {
+        opacity: 0;
+        transform: translateX(0.75rem);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .phosphor-alien__items {
+        animation: none;
+    }
+}
+
+// breadcrumb above a subfolder's list; click (or Backspace) goes back up
+.phosphor-alien__path {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.2rem 0.65rem;
+    border: 1px dashed var(--alien-line);
+    font-size: $smallfontsize;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+
+    &:hover {
+        opacity: 1;
+        border-color: var(--theme-fg, var(--fg));
+    }
+}
+
+.phosphor-alien__path-up {
+    font-size: 0.8em;
+}
+
+// subfolders end in "/", like a directory listing
+.phosphor-alien__item-dir {
+    margin-left: 0.15em;
 }
 
 .phosphor-alien__detail-body {

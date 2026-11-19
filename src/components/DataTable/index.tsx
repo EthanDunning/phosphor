@@ -1,4 +1,5 @@
 import React, { FC, ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { isAltActionEvent } from "../../lib/modifierKeys";
 import { registerTerminalInput } from "../../lib/terminalInput";
 import KeyboardProxy from "../KeyboardProxy";
 
@@ -588,7 +589,7 @@ const DataTable: FC<DataTableProps> = (props) => {
                     moveCursor(visibleRows.length - 1);
                     break;
                 case "Enter":
-                    selectRow(visibleRows[safeCursor], e.shiftKey);
+                    selectRow(visibleRows[safeCursor], isAltActionEvent(e));
                     break;
                 case "/":
                     filter ? setFiltering(true) : (handled = false);
@@ -689,7 +690,7 @@ const DataTable: FC<DataTableProps> = (props) => {
             if (!interactive) return;
             focusTable();
             setCursor(rowIndex);
-            selectRow(row, e.shiftKey);
+            selectRow(row, isAltActionEvent(e));
         };
         const handleEnter = interactive ? () => setCursor(rowIndex) : undefined;
         const body = <span className={bodyCss}>{cells}</span>;

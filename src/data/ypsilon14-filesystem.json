@@ -7,7 +7,7 @@
         "alien": {
             "title": "YPSILON-14 // ISHIYAMA DYNAMICS"
         },
-        "comment": "The Haunting of Ypsilon-14 (v2.0) as a file-system terminal, for the Mothership tabletop roleplaying game. Same station, same data as the YPSILON-14 module, browsed as folders and files. Items marked [A] are administrator-only: players get an authorization error, and the Warden can SHIFT+click (or SHIFT+Enter) to open the administrator node with the AIRLOCKS and SYSTEM controls. SHIFT+click LOG OUT to reset the terminal."
+        "comment": "The Haunting of Ypsilon-14 (v2.0) as a file-system terminal, for the Mothership tabletop roleplaying game. Same station, same data as the YPSILON-14 module, browsed as folders and files. Items marked [A] are administrator-only: players get an authorization error, and the Warden can SHIFT+click or CTRL+click (or SHIFT/CTRL+Enter) them to open AIRLOCKS, or the SYSTEM subfolder (life support, self-destruct), in place. SHIFT+ or CTRL+click LOG OUT to reset the terminal."
     },
     "dialogs": [
         {
@@ -83,65 +83,6 @@
                     "type": "link",
                     "text": "CONTROLS",
                     "target": "controls"
-                },
-                {
-                    "type": "link",
-                    "text": "< LOG OUT",
-                    "target": [
-                        {
-                            "type": "link",
-                            "target": "screen0",
-                            "shiftKey": false
-                        },
-                        {
-                            "type": "action",
-                            "action": "resetState",
-                            "target": "screen0",
-                            "shiftKey": true
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "id": "station-admin",
-            "type": "filesystem",
-            "headerTitle": "YPSILON-14 // STATION TERMINAL  [ADMINISTRATOR]",
-            "content": [
-                {
-                    "type": "link",
-                    "text": "STATION MAP",
-                    "target": "map"
-                },
-                {
-                    "type": "link",
-                    "text": "DIAGNOSTICS",
-                    "target": "diagnostics"
-                },
-                {
-                    "type": "link",
-                    "text": "SCHEDULE",
-                    "target": "schedule"
-                },
-                {
-                    "type": "link",
-                    "text": "ROSTER",
-                    "target": "roster"
-                },
-                {
-                    "type": "link",
-                    "text": "COMMS",
-                    "target": "comms"
-                },
-                {
-                    "type": "link",
-                    "text": "CONTROLS",
-                    "target": "controls-admin"
-                },
-                {
-                    "type": "link",
-                    "text": "SYSTEM",
-                    "target": "system"
                 },
                 {
                     "type": "link",
@@ -522,7 +463,7 @@
                         },
                         {
                             "type": "link",
-                            "target": "station-admin",
+                            "target": "airlocks",
                             "shiftKey": true
                         }
                     ]
@@ -538,41 +479,10 @@
                         },
                         {
                             "type": "link",
-                            "target": "station-admin",
+                            "target": "system",
                             "shiftKey": true
                         }
                     ]
-                }
-            ]
-        },
-        {
-            "id": "controls-admin",
-            "type": "screen",
-            "content": [
-                {
-                    "type": "link",
-                    "text": "> MINESHAFT LIFT",
-                    "target": "mineshaft-control"
-                },
-                {
-                    "type": "link",
-                    "text": "> SHOWERS",
-                    "target": "showers"
-                },
-                {
-                    "type": "link",
-                    "text": "> HYDROPONICS LAB",
-                    "target": "greenhouse"
-                },
-                {
-                    "type": "link",
-                    "text": "> FIRE SUPPRESSION",
-                    "target": "fire"
-                },
-                {
-                    "type": "link",
-                    "text": "> AIRLOCKS",
-                    "target": "airlocks"
                 }
             ]
         },
@@ -852,7 +762,8 @@
         },
         {
             "id": "system",
-            "type": "screen",
+            "type": "filesystem",
+            "title": "SYSTEM",
             "content": [
                 {
                     "type": "link",
@@ -969,8 +880,8 @@
                 "======",
                 {
                     "type": "link",
-                    "text": "< BACK",
-                    "target": "station-admin"
+                    "text": "< BACK TO TERMINAL",
+                    "target": "station"
                 }
             ]
         }
