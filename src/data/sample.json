@@ -462,7 +462,10 @@
                 "Element map (creator label -> JSON shape):",
                 "- Text Line -> \"plain string\"",
                 "- Text Block / Alert / Notice / Emphasis / System -> { \"type\": \"text\", \"text\": \"...\" }",
-                "- Link Button -> { \"type\": \"link\", \"text\": \"...\", \"target\": \"screenId\" | [targets] }",
+                "- Link -> { \"type\": \"link\", \"text\": \"...\", \"target\": \"screenId\" | [targets] }",
+                "- Button (Go to Screen) -> { \"type\": \"button\", \"text\": \"...\", \"target\": \"screenId\" }",
+                "  like a link, drawn as a box, and it always changes screen, even",
+                "  from inside a file system (where links open in place)",
                 "- Bitmap/Image -> { \"type\": \"bitmap\" | \"image\", \"src\": \"...\" }",
                 "- Data Table -> { \"type\": \"table\", \"columns\": [...], \"rows\": [...] }",
                 "- Prompt Input -> { \"type\": \"prompt\", \"prompt\": \"...\", \"caseSensitive\": true|false, \"cursor\": true|false, \"commands\": [...] }",
@@ -473,7 +476,6 @@
                 "- Report Composer -> { \"type\": \"reportComposer\", \"titleTemplate\": \"...\", \"template\": \"...\" }",
                 "- Report List -> { \"type\": \"reportList\", \"composerId\": \"...\" }",
                 "- Dialog Link (+ Dialog) -> link target entry { \"type\": \"dialog\", \"target\": \"dialogId\" } + dialogs[] row",
-                "- Href -> { \"type\": \"href\", ... } is the same as a link",
                 "- Mainframe Game -> { \"type\": \"mainframegame\" } (the APHELION arena game;",
                 "  finishing it plays a terminal-shutdown ending, so it isn't demoed here)",
                 "",
@@ -570,6 +572,16 @@
                             "target": "quickHelpDialog"
                         }
                     ]
+                },
+                {
+                    "type": "text",
+                    "className": "system",
+                    "text": "[ELEMENT: BUTTON OBJECT]"
+                },
+                {
+                    "type": "button",
+                    "text": "OPEN THE FILE SYSTEM DEMO",
+                    "target": "file-system-demo"
                 },
                 "",
                 {
@@ -908,9 +920,10 @@
                 "Typed entry kinds:",
                 "- { type: \"link\", target: \"screenId\" }",
                 "- { type: \"dialog\", target: \"dialogId\" }",
-                "- { type: \"href\", target: \"https://...\" }",
+                "- { type: \"hyperlink\", target: \"https://...\" } opens a web page",
+                "  (older modules may say \"href\"; it still works)",
                 "- { type: \"action\", action: \"back\"|\"dialog\"|\"resetState\", target?: \"screenId\" }",
-                "- add \"shiftKey\": true / false to pick an entry by Shift+click",
+                "- add \"shiftKey\": true / false to pick an entry by Shift/Ctrl+click",
                 "",
                 "Dialogs (dialogs[] entries with type \"alert\"):",
                 "- content: strings, text objects, bitmaps and prompts",
@@ -918,7 +931,7 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> OPEN QUICK HELP DIALOG (SHIFT+CLICK TO GO HOME)",
+                    "text": "> OPEN QUICK HELP DIALOG (SHIFT/CTRL+CLICK TO GO HOME)",
                     "target": [
                         {
                             "type": "dialog",
@@ -937,7 +950,7 @@
                     "text": "> OPEN EXTERNAL EXAMPLE SITE",
                     "target": [
                         {
-                            "type": "href",
+                            "type": "hyperlink",
                             "target": "https://example.com"
                         }
                     ]
@@ -1187,8 +1200,12 @@
                 "  \"target\": [ { \"type\": \"action\", \"action\": \"back\" } ]",
                 "- a FILE button whose chosen target is a screen opens it in place,",
                 "  so a shiftKey entry makes a Warden override: a dialog on click,",
-                "  the real file (or subfolder) on SHIFT+click",
+                "  the real file (or subfolder) on SHIFT/CTRL+click",
                 "- typing: file contents type out line by line, like any screen",
+                "- leaving: a \"button\" element always changes screen, so use one",
+                "  to go to another file system (or any screen), e.g.",
+                "  { \"type\": \"button\", \"text\": \"‹ EXIT\", \"target\": \"screenId\" }",
+                "  (EXIT TO GUIDE in the live demo is one)",
                 "- back links: a link pointing back at the file system screen itself",
                 "  is hidden, so a converted screen's \"< BACK\" link is not listed",
                 "- content: file bodies render the same elements a normal screen",
@@ -1229,7 +1246,7 @@
                 { "type": "link", "text": "PERSONNEL", "target": "fs-personnel" },
                 { "type": "link", "text": "GALLERY", "target": "fs-gallery" },
                 { "type": "link", "text": "MANIFEST", "target": "fs-manifest" },
-                { "type": "link", "text": "‹ EXIT TO GUIDE", "target": [ { "type": "action", "action": "back" } ] }
+                { "type": "button", "text": "‹ EXIT TO GUIDE", "target": "filesystem-intro" }
             ]
         },
         {
@@ -1314,7 +1331,7 @@
             "content": [
                 { "type": "text", "className": "alert", "text": "SEALED RECORD // OVERRIDE ACCEPTED" },
                 "",
-                "You SHIFT+clicked a locked file. Its target array has a dialog for",
+                "You SHIFT/CTRL+clicked a locked file. Its target array has a dialog for",
                 "a plain click and a { \"type\": \"link\", \"shiftKey\": true } entry,",
                 "which opens the file right here instead of leaving the file system."
             ]
@@ -2133,6 +2150,9 @@
                 "- Class names combine: \"alert small center\"",
                 "- Font sizes per element, screen, dialog or the whole module",
                 "- Custom color classes you name yourself (\"toxic\", \"violet\", ...)",
+                "- Button element: always goes to its screen, even from a file system",
+                "- \"href\" link targets are now \"hyperlink\" (\"href\" still works)",
+                "- Ctrl+click (Cmd on a Mac) works anywhere Shift+click does",
                 "- File-system screens: subfolders, typed file contents, and links",
                 "  and table rows that open files in place",
                 "- YPSILON-14 FILE SYSTEM: Ypsilon-14 rebuilt on the file-system screen",
@@ -2301,7 +2321,7 @@
                 "",
                 {
                     "type": "text",
-                    "text": "[GUARDED]  \"dialog\" + \"requireShift\": click shows the dialog, Shift+click switches",
+                    "text": "[GUARDED]  \"dialog\" + \"requireShift\": click shows the dialog, Shift/Ctrl+click switches",
                     "className": "system"
                 },
                 {
@@ -2936,7 +2956,7 @@
             "type": "alert",
             "content": [
                 "BULKHEAD 7 IS GUARDED",
-                "This state has \"requireShift\": true. Shift+click the toggle to open it.",
+                "This state has \"requireShift\": true. Shift/Ctrl+click the toggle to open it.",
                 "Press ENTER, ESC, or click to close."
             ]
         },

@@ -65,6 +65,7 @@ type AddableElementType =
     | "emphasisText"
     | "systemText"
     | "link"
+    | "button"
     | "bitmap"
     | "prompt"
     | "login"
@@ -101,7 +102,7 @@ interface CreatorSelectProps {
 
 type CreatorColorMode = "theme" | "dark" | "light";
 type CyclerStateBehavior = "none" | "link" | "action" | "dialog";
-type LinkTargetType = "link" | "dialog" | "action" | "href";
+type LinkTargetType = "link" | "dialog" | "action" | "hyperlink";
 type PromptActionType = "link" | "dialog" | "action" | "console" | "logEntry" | "input";
 
 interface LinkTargetEntry {
@@ -178,7 +179,7 @@ const LINK_TARGET_TYPE_OPTIONS: CreatorSelectOption[] = [
     { value: "link", label: "link" },
     { value: "dialog", label: "dialog" },
     { value: "action", label: "action" },
-    { value: "href", label: "href" },
+    { value: "hyperlink", label: "hyperlink" },
 ];
 
 const PROMPT_ACTION_TYPE_OPTIONS: CreatorSelectOption[] = [
@@ -302,7 +303,11 @@ const asLinkTargetType = (value: any, fallbackType: LinkTargetType): LinkTargetT
     }
 
     const normalized = value.toLowerCase();
-    if (normalized === "link" || normalized === "dialog" || normalized === "action" || normalized === "href") {
+    // "href" is the old name for "hyperlink"; saving rewrites it
+    if (normalized === "href" || normalized === "hyperlink") {
+        return "hyperlink";
+    }
+    if (normalized === "link" || normalized === "dialog" || normalized === "action") {
         return normalized;
     }
     return fallbackType;
@@ -527,11 +532,11 @@ const removeDialogTargetsFromElement = (entry: any, dialogId: string): any => {
     }
 
     const type = typeof entry.type === "string" ? entry.type.toLowerCase() : "";
-    if (type !== "link" && type !== "href") {
+    if (type !== "link" && type !== "href" && type !== "button") {
         return entry;
     }
 
-    const fallbackType: LinkTargetType = type === "href" ? "href" : "link";
+    const fallbackType: LinkTargetType = "link";
     const normalized = normalizeLinkTargets(entry.target, fallbackType, "");
     const filtered = normalized.filter((targetEntry) => {
         return !(targetEntry.type === "dialog" && targetEntry.target === dialogId);
@@ -550,11 +555,11 @@ const replaceDialogTargetsInElement = (entry: any, fromDialogId: string, toDialo
     }
 
     const type = typeof entry.type === "string" ? entry.type.toLowerCase() : "";
-    if (type !== "link" && type !== "href") {
+    if (type !== "link" && type !== "href" && type !== "button") {
         return entry;
     }
 
-    const fallbackType: LinkTargetType = type === "href" ? "href" : "link";
+    const fallbackType: LinkTargetType = "link";
     const normalized = normalizeLinkTargets(entry.target, fallbackType, "");
     const nextTargets = normalized.map((targetEntry) => {
         if (targetEntry.type !== "dialog" || targetEntry.target !== fromDialogId) {
@@ -834,7 +839,8 @@ const ADDABLE_ELEMENT_OPTIONS: AddableElementOption[] = [
     { value: "noticeText", label: "Notice Text" },
     { value: "emphasisText", label: "Emphasis Text" },
     { value: "systemText", label: "System Text" },
-    { value: "link", label: "Link Button" },
+    { value: "link", label: "Link" },
+    { value: "button", label: "Button (Go to Screen)" },
     { value: "bitmap", label: "Bitmap/Image" },
     { value: "prompt", label: "Prompt Input" },
     { value: "login", label: "Login Prompt" },
@@ -2007,7 +2013,7 @@ const readScreenTargetsFromAction = (action: any): string[] => {
     }
 
     const actionType = typeof action.type === "string" ? action.type.toLowerCase() : "";
-    if (actionType !== "link" && actionType !== "href" && actionType !== "dialog") {
+    if (actionType !== "link" && actionType !== "dialog") {
         return [];
     }
 
@@ -2024,7 +2030,7 @@ const readScreenTargetsFromAction = (action: any): string[] => {
             return [];
         }
         const targetType = typeof targetEntry.type === "string" ? targetEntry.type.toLowerCase() : "";
-        if (targetType !== "link" && targetType !== "href" && targetType !== "dialog") {
+        if (targetType !== "link" && targetType !== "dialog") {
             return [];
         }
         if (typeof targetEntry.target !== "string") {
@@ -2045,7 +2051,7 @@ const readScreenTargetsFromElement = (element: any): string[] => {
 
     const elementType = typeof element.type === "string" ? element.type.toLowerCase() : "";
 
-    if (elementType === "link" || elementType === "href") {
+    if (elementType === "link" || elementType === "href" || elementType === "button") {
         return readScreenTargetsFromAction({
             type: "link",
             target: element.target,
@@ -2141,7 +2147,7 @@ const remapTargetEntry = (entry: any, screenIdMap: Record<string, string>, dialo
     if (type === "dialog") {
         return { ...entry, target: remapId(entry.target, dialogIdMap) };
     }
-    if (type === "link" || type === "href" || type === "action") {
+    if (type === "link" || type === "action") {
         return { ...entry, target: remapId(entry.target, screenIdMap) };
     }
     return entry;
@@ -2167,7 +2173,7 @@ const remapElementReferences = (element: any, screenIdMap: Record<string, string
     const type = typeof element.type === "string" ? element.type.toLowerCase() : "";
     const next = { ...element };
 
-    if (type === "link" || type === "href") {
+    if (type === "link" || type === "href" || type === "button") {
         next.target = remapLinkTarget(element.target, screenIdMap, dialogIdMap);
         return next;
     }
@@ -2480,6 +2486,7 @@ const getClassNameGroupsForElementType = (elementType: string): ClassNameGroup[]
 
         case "link":
         case "href":
+        case "button":
             return LINK_CLASS_GROUPS;
 
         case "prompt":
@@ -2653,7 +2660,7 @@ const getElementListLabel = (entry: any): string => {
         return `${className} text: ${headline}`;
     }
 
-    if ((type === "link" || type === "href" || type === "prompt" || type === "login" || type === "toggle" || type === "list" || type === "dropdown" || type === "bitmap" || type === "image")
+    if ((type === "link" || type === "href" || type === "button" || type === "prompt" || type === "login" || type === "toggle" || type === "list" || type === "dropdown" || type === "bitmap" || type === "image")
         && className.length) {
         return `${className} ${type}: ${headline}`;
     }
@@ -2696,6 +2703,8 @@ const getScreenPreviewLines = (screen: any): string[] => {
             case "link":
             case "href":
                 return text;
+            case "button":
+                return `[ ${text} ]`;
             case "toggle":
             case "list":
             case "dropdown":
@@ -3212,12 +3221,12 @@ const ScriptCreator: FC<ScriptCreatorProps> = ({
             system: scriptCustomTheme.systemHex,
         }
         : DEFAULT_ACCENT_HEXES;
-    const selectedElementIsLinkLike = selectedElementType === "link" || selectedElementType === "href";
+    const selectedElementIsLinkLike = selectedElementType === "link" || selectedElementType === "href" || selectedElementType === "button";
     const selectedLinkTargets = useMemo(() => {
         if (!selectedElementIsLinkLike || !selectedElement || typeof selectedElement !== "object") {
             return [];
         }
-        const fallbackType: LinkTargetType = selectedElementType === "href" ? "href" : "link";
+        const fallbackType: LinkTargetType = "link";
         return normalizeLinkTargets((selectedElement as any).target, fallbackType, selectedScreen?.id || "");
     }, [selectedElement, selectedElementIsLinkLike, selectedElementType, selectedScreen?.id]);
     const selectedElementIsPrompt = selectedElementType === "prompt";
@@ -4313,10 +4322,20 @@ const ScriptCreator: FC<ScriptCreatorProps> = ({
             case "link":
                 element = {
                     type: "link",
-                    text: "> NEW BUTTON",
+                    text: "> NEW LINK",
                     target: selectedScreen.id,
                 };
                 break;
+
+            case "button": {
+                const otherScreen = script.screens.find((screen: any) => screen && screen.id !== selectedScreen.id);
+                element = {
+                    type: "button",
+                    text: "OPEN",
+                    target: otherScreen ? otherScreen.id : selectedScreen.id,
+                };
+                break;
+            }
 
             case "bitmap":
                 element = {
@@ -4712,7 +4731,7 @@ const ScriptCreator: FC<ScriptCreatorProps> = ({
             return;
         }
 
-        const fallbackType: LinkTargetType = selectedElementType === "href" ? "href" : "link";
+        const fallbackType: LinkTargetType = "link";
         const currentTargets = normalizeLinkTargets((selectedElement as any).target, fallbackType, selectedScreen?.id || "");
         const nextTargets = normalizeLinkTargets(updater(currentTargets), fallbackType, selectedScreen?.id || "");
         const target = serializeLinkTargets(nextTargets, fallbackType);
@@ -4963,7 +4982,7 @@ const ScriptCreator: FC<ScriptCreatorProps> = ({
                             if (!entry || typeof entry !== "object") {
                                 return entry;
                             }
-                            if (entry.type !== "link" && entry.type !== "href") {
+                            if (entry.type !== "link" && entry.type !== "href" && entry.type !== "button") {
                                 return entry;
                             }
                             if (typeof entry.target !== "string" || entry.target !== previousId) {
@@ -5392,7 +5411,7 @@ const ScriptCreator: FC<ScriptCreatorProps> = ({
                         <span className="script-creator__search-result-excerpt">{match.excerpt}</span>
                     </button>
                 )) : (
-                    <span className="script-creator__hint">No matches in this script.</span>
+                    <span className="script-creator__hint">No matches in this module.</span>
                 )}
             </div>
         );
@@ -6123,15 +6142,22 @@ const ScriptCreator: FC<ScriptCreatorProps> = ({
                                                     </>
                                                 )}
 
-                                                {selectedElement && typeof selectedElement === "object" && (selectedElement.type === "link" || selectedElement.type === "href") && (
+                                                {selectedElement && typeof selectedElement === "object" && (selectedElement.type === "link" || selectedElement.type === "href" || selectedElement.type === "button") && (
                                                     <>
                                                         <label className="script-creator__field">
-                                                            <span>Button Text</span>
+                                                            <span>{selectedElement.type === "button" ? "Button Text" : "Link Text"}</span>
                                                             <input
                                                                 value={selectedElement.text || ""}
                                                                 onChange={(e) => updateElement({ ...selectedElement, text: e.target.value })}
                                                             />
                                                         </label>
+                                                        {selectedElement.type === "button" && (
+                                                            <p className="script-creator__hint">
+                                                                A button always goes to its target screen. Inside a file system, links open their target
+                                                                in place (a file, or a subfolder); use a button to leave for another screen, such as a
+                                                                different file system.
+                                                            </p>
+                                                        )}
 
                                                         <div className="script-creator__link-targets">
                                                             <div className="script-creator__list-header">
@@ -6142,7 +6168,7 @@ const ScriptCreator: FC<ScriptCreatorProps> = ({
                                                             {selectedLinkTargets.map((targetEntry: LinkTargetEntry, targetIndex: number) => {
                                                                 const targetLabel = targetEntry.type === "dialog"
                                                                     ? "Dialog ID"
-                                                                    : targetEntry.type === "href"
+                                                                    : targetEntry.type === "hyperlink"
                                                                         ? "URL"
                                                                         : "Target";
                                                                 const canMoveUp = targetIndex > 0;
@@ -6184,7 +6210,7 @@ const ScriptCreator: FC<ScriptCreatorProps> = ({
                                                                             </label>
 
                                                                             <label className="script-creator__field">
-                                                                                <span>Shift / Long Press</span>
+                                                                                <span>Shift / Ctrl / Long Press</span>
                                                                                 <CreatorSelect
                                                                                     value={targetEntry.shiftKey ? "true" : "false"}
                                                                                     options={BOOLEAN_OPTIONS}
@@ -6206,9 +6232,9 @@ const ScriptCreator: FC<ScriptCreatorProps> = ({
                                                                             <span>{targetLabel}{targetEntry.type === "action" ? " (optional)" : ""}</span>
                                                                             <CreatorSelect
                                                                                 value={targetEntry.target || ""}
-                                                                                options={targetSelectOptions}
+                                                                                options={targetEntry.type === "hyperlink" ? [] : targetSelectOptions}
                                                                                 editable
-                                                                                placeholder={targetEntry.type === "dialog" ? "dialog id" : "screen id"}
+                                                                                placeholder={targetEntry.type === "dialog" ? "dialog id" : targetEntry.type === "hyperlink" ? "https://..." : "screen id"}
                                                                                 onChange={(nextTarget) => {
                                                                                     updateLinkTargets((prevTargets) => {
                                                                                         return prevTargets.map((entry, index) => {

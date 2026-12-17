@@ -19,6 +19,8 @@ This is a fork of [redhg's original Phosphor project](https://github.com/redhg/p
 - **Custom colors.** Name your own color classes (`"toxic": "#88ff00"`) in the module config, or create one from the class picker. Every element can then use it like `alert`.
 - **Font sizes.** Set text size in points per element (`fontSize`), or as a default for a screen, a dialog or the whole module (`defaultFontSize`). In the Creator, Text Align, Text Speed and Font Size share one row.
 - **Images reworked.** Blend modes now work as intended, with a `background` plate so the darkening modes stay visible on dark themes. Images also support alignment and a `footer` class (space above), and dialog images use the same classes.
+- **`hyperlink` link targets.** The link target that opens a web page is now `"hyperlink"`. Modules that use the old `"href"` keep working.
+- **Button element.** A new `button` element always goes to its target screen, even from inside a file system: the official way to move between file-system screens.
 - **File-system screens.** Folders can hold **subfolders**, file contents type out like any screen, each newly opened list slides in, and links and table rows inside a file open their target in place instead of leaving the file browser.
 - **YPSILON-14 FILE SYSTEM.** *The Haunting of Ypsilon-14* rebuilt on the file-system screen: the same station data as folders, files and sortable tables. It replaces the old *Alien: Isolation* demo.
 - **Phones and tablets.** Tapping a prompt, login or table search line opens the on-screen keyboard; tapping anywhere else closes it.
@@ -32,7 +34,8 @@ This is a fork of [redhg's original Phosphor project](https://github.com/redhg/p
 - **Show in Menu.** Your choice of which modules appear in the MODULE menu is saved to your account, so it follows you across devices and no longer resets.
 
 **App**
-- **SUPPORT > HELP** opens a window listing every keyboard shortcut.
+- **SUPPORT > HELP** opens a window listing every keyboard shortcut, paged to fit the screen.
+- **Ctrl+click** (Cmd+click on a Mac) now works anywhere Shift+click does.
 - **MODULE > + NEW MODULE** starts an empty module saved in your browser and opens it in the Creator.
 - Opening a shared module link no longer flashes the default module while it loads.
 
@@ -152,7 +155,8 @@ A plain string is a line of text. Objects use `type`:
 | Type | Description |
 |---|---|
 | `text` | Text with optional `className`. Supports markdown: `#` headings, `**bold**`, `*italic*`, `__underline__`, `~~strike~~`, `[links](https://…)`, `-` bullets, `>` quotes, `---` rules; `\` escapes. |
-| `link` / `href` | Navigates to a screen, opens a dialog, runs an action, or opens an external URL |
+| `link` | Navigates to a screen, opens a dialog, runs an action, or opens a web page |
+| `button` | A boxed link that always goes to its `target` screen, even from inside a file system (where links open in place). Takes the same targets as a link. |
 | `bitmap` | An image that resolves pixel by pixel. Options: `scale`, `fillWidth`, `animated`, `background`, `className` |
 | `prompt` | A command line with `commands`, or `allowFreeInput` + `inputAction` to accept any text |
 | `login` | Username/password with `credentials` (each with a `target` or an `action`) and `noMatchTarget` / `noMatchAction` |
@@ -174,17 +178,21 @@ Any element also accepts:
 **States.** Each state of a `toggle`, `list` or `dropdown` takes `text` and `active`, plus any of these optional keys:
 - `className`
 - `dialog`: show a dialog when switching to this state
-- `requireShift`: a plain click shows the dialog and only Shift+click switches
+- `requireShift`: a plain click shows the dialog and only Shift+click (or Ctrl+click) switches
 - `target`: open a screen
 - `action`: `back`, `dialog` or `resetState`
 
 **Link targets.** A target is a screen id, or an array of entries:
 - `{ "type": "link", "target": "screen-id" }`
 - `{ "type": "dialog", "target": "dialog-id" }`
-- `{ "type": "href", "target": "https://…" }`
-- `{ "type": "action", "action": "back" | "dialog" | "resetState" }`
+- `{ "type": "hyperlink", "target": "https://…" }` opens a web page in a new tab (`http(s)`, `mailto` and `tel` only). Older modules use `"href"`, which still works.
+- `{ "type": "action", "action": "back" | "dialog" | "resetState", "target"?: "…" }`
+  - `back`: the previous screen (`target` is the fallback when there is none)
+  - `resetState`: clear the module's saved progress, then go to `target`
+  - `dialog`: open the dialog named in `target`
+  - Other action names only do something in the bundled modules that ship with their own code.
 
-Add `"shiftKey": true` to an entry to run it only on Shift+click.
+Add `"shiftKey": true` to an entry to run it only on Shift+click (or Ctrl+click).
 
 **Prompt commands.** Each command's `action` is `link`, `dialog`, `action`, `console` or `logEntry`.
 
@@ -194,7 +202,7 @@ Add `"shiftKey": true` to an entry to run it only on Shift+click.
 
 A `filesystem` screen is a self-contained file browser, inspired by the corporate data terminals in *Alien: Isolation*. It has a title bar (`headerTitle`, falling back to `config.name`) over a framed CRT viewport.
 
-- Its `link` elements become the **folders** down the left.
+- Its `link` (and `button`) elements become the **folders** down the left.
 - Each folder's target screen supplies the **files**: that screen's links, or the screen itself, labeled by its `title`.
 - The selected file's target supplies the **body**. The body types out like a normal screen, so text, markdown, images, tables and interactive elements all work.
 - A file that links to another `filesystem` screen is a **subfolder**: it opens in the file list, with a path bar above it. `Backspace` (or clicking the path bar) goes back up. Subfolders can nest.
@@ -206,7 +214,13 @@ A link with a plain string target opens content. A link with an **array** target
 { "type": "link", "text": "‹ LOG OUT", "target": [{ "type": "action", "action": "back" }] }
 ```
 
-In the file list, a button whose chosen entry is a `link` opens that screen in place instead. Use `shiftKey` for a Warden override: a plain click shows a dialog, Shift+click or Ctrl+click opens the real file or subfolder. Anywhere `shiftKey` applies, Ctrl (or Cmd on a Mac) works the same as Shift.
+To leave the file system for another screen (a different file system, say), use a **`button`** element: as a folder, a file or a line inside a file, it always changes screen.
+
+```json
+{ "type": "button", "text": "OPEN ENGINEERING TERMINAL", "target": "engineering-node" }
+```
+
+In the file list, a link with an array target whose chosen entry is a `link` opens that screen in place instead. Use `shiftKey` for a Warden override: a plain click shows a dialog, Shift+click or Ctrl+click opens the real file or subfolder. Anywhere `shiftKey` applies, Ctrl (or Cmd on a Mac) works the same as Shift.
 
 ```json
 { "type": "link", "text": "SYSTEM [A]", "target": [

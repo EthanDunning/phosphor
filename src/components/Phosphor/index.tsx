@@ -172,6 +172,7 @@ enum ScreenDataType {
     Href,
     Dropdown,
     Table,
+    Button, // like a link, but always changes screen (even inside a file system)
 }
 
 enum ScreenDataState {
@@ -330,6 +331,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
         this._handlePromptEnter = this._handlePromptEnter.bind(this);
         this._handleToggleClick = this._handleToggleClick.bind(this);
         this._handleLinkClick = this._handleLinkClick.bind(this);
+        this._handleButtonClick = this._handleButtonClick.bind(this);
         this._handleTableLineDrawn = this._handleTableLineDrawn.bind(this);
         this._handleFirstInteraction = this._handleFirstInteraction.bind(this);
         this._handleGlobalKeyDown = this._handleGlobalKeyDown.bind(this);
@@ -504,7 +506,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
         }
 
         return screen.content
-            .filter((element) => element && element.type === ScreenDataType.Link)
+            .filter((element) => element && (element.type === ScreenDataType.Link || element.type === ScreenDataType.Button))
             .map((element) => element.id);
     }
 
@@ -792,14 +794,19 @@ class Phosphor extends Component<PhosphorProps, AppState> {
         if (!screen || !Array.isArray(screen.content)) {
             return [];
         }
-        return screen.content.filter((element) => element && element.type === ScreenDataType.Link);
+        return screen.content.filter((element) => this._isLinkLike(element));
+    }
+
+    // links and buttons: the entries of a file-system folder or file list
+    private _isLinkLike(element: any): boolean {
+        return !!element && (element.type === ScreenDataType.Link || element.type === ScreenDataType.Button);
     }
 
     // A folder or sub-section is a "button" (it navigates / runs an action when
     // activated, like a classic link) rather than opening content, when its
     // target uses the array LinkTarget form, e.g. [{ "type": "action", ... }].
     private _isAlienButton(element: any): boolean {
-        return !!element && Array.isArray(element.target);
+        return !!element && (Array.isArray(element.target) || element.type === ScreenDataType.Button);
     }
 
     // The list of sub-sections shown top-right for a selected folder. Each item
@@ -826,8 +833,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
         // — on converted modules those are just "< BACK" buttons and shouldn't
         // appear as files.
         const links = content.filter((element) => {
-            return element
-                && element.type === ScreenDataType.Link
+            return this._isLinkLike(element)
                 && !this._isBackToCurrentLink(element);
         });
 
@@ -853,7 +859,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
         // etc.), surface it as a leading "file" named after the folder so nothing
         // is hidden — this makes converting an old text+links screen into a file
         // system trivial (the prose becomes a readable file alongside the links).
-        const nonLinkContent = content.filter((element) => element && element.type !== ScreenDataType.Link);
+        const nonLinkContent = content.filter((element) => element && !this._isLinkLike(element));
         const hasInfo = nonLinkContent.some((element) => {
             return element.type === ScreenDataType.Text
                 && typeof element.text === "string"
@@ -1026,6 +1032,8 @@ class Phosphor extends Component<PhosphorProps, AppState> {
                 return teletype(element.text, element.className, true);
             case ScreenDataType.Link:
                 return this._isBackToCurrentLink(element) ? null : teletype(element.text, element.className);
+            case ScreenDataType.Button:
+                return teletype(element.text, [element.className, "__button__"].filter(Boolean).join(" "));
             case ScreenDataType.Prompt:
                 return teletype(element.prompt, element.className);
             case ScreenDataType.Login:
@@ -1092,6 +1100,17 @@ class Phosphor extends Component<PhosphorProps, AppState> {
                         target={element.target}
                         className={className}
                         onClick={this._handleLinkClick}
+                    />
+                );
+
+            case ScreenDataType.Button:
+                return (
+                    <Link
+                        key={key}
+                        text={element.text}
+                        target={element.target}
+                        className={[className, "__button__"].filter(Boolean).join(" ")}
+                        onClick={this._handleButtonClick}
                     />
                 );
 
@@ -1312,6 +1331,11 @@ class Phosphor extends Component<PhosphorProps, AppState> {
             return;
         }
 
+        if (item.link && item.link.type === ScreenDataType.Button) {
+            this._handleButtonClick(item.link.target, shiftKey);
+            return;
+        }
+
         if (item.link && this._isAlienButton(item.link)) {
             // a button whose (shift) target is a screen, e.g. an [A] item the
             // Warden unlocks with Shift, opens it right here instead of leaving
@@ -1366,7 +1390,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
     // left, the selected folder's sub-sections listed top-right, and the
     // selected sub-section's content typed into the body below.
     private _renderAlienFolders(screen: Screen): ReactElement {
-        const folders = (screen.content || []).filter((element) => element && element.type === ScreenDataType.Link);
+        const folders = (screen.content || []).filter((element) => this._isLinkLike(element));
         // keep the shared selection order in sync for keyboard handlers
         this._alienMenuIds = folders.map((folder) => folder.id);
 
@@ -2512,6 +2536,19 @@ class Phosphor extends Component<PhosphorProps, AppState> {
                     onLoad,
                 }
 
+            case "button":
+                return {
+                    id,
+                    type: ScreenDataType.Button,
+                    scriptId: element.scriptId,
+                    target: element.target,
+                    className: element.className,
+                    text: element.text,
+                    state,
+                    speed: element.speed,
+                    onLoad,
+                };
+
             case "href":
             case "link":
                 return {
@@ -2806,7 +2843,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
 
         // if the element is text-based, like text or Link, render instead a
         // teletype component
-        if (type === ScreenDataType.Text || type === ScreenDataType.Link || type === ScreenDataType.Prompt || type === ScreenDataType.Login
+        if (type === ScreenDataType.Text || type === ScreenDataType.Link || type === ScreenDataType.Button || type === ScreenDataType.Prompt || type === ScreenDataType.Login
         ) {
             const sourceText = type === ScreenDataType.Prompt
                 ? element.prompt
@@ -2825,7 +2862,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
                     onNewLine={this._handleTeletypeNewLine}
                     onCharDrawn={this._handleTeletypeCharDrawn}
                     autocomplete={this.state.skipTextAnimation}
-                    className={element.className}
+                    className={type === ScreenDataType.Button ? [element.className, "__button__"].filter(Boolean).join(" ") : element.className}
                     speed={speed}
                 />
             );
@@ -2948,17 +2985,18 @@ class Phosphor extends Component<PhosphorProps, AppState> {
             );
         }
 
-        // link
-        if (element.type === ScreenDataType.Link) {
+        // link (and button: a link that always changes screen)
+        if (element.type === ScreenDataType.Link || element.type === ScreenDataType.Button) {
+            const isButton = element.type === ScreenDataType.Button;
             // in the alien skin, links become a keyboard-navigable menu: the
             // highlighted row is inverted, and hovering syncs the cursor.
-            let linkClassName = className;
+            let linkClassName = isButton ? [className, "__button__"].filter(Boolean).join(" ") : className;
             let onHover: (() => void) | undefined;
             if (this._isAlien()) {
                 const menuIndex = this._alienMenuIds.indexOf(element.id);
                 if (menuIndex >= 0) {
                     const selected = menuIndex === this.state.alienSelectedIndex;
-                    linkClassName = [className, "alien-menu-item", selected ? "alien-selected" : null]
+                    linkClassName = [linkClassName, "alien-menu-item", selected ? "alien-selected" : null]
                         .filter(Boolean)
                         .join(" ")
                         .trim();
@@ -2972,7 +3010,7 @@ class Phosphor extends Component<PhosphorProps, AppState> {
                     text={element.text}
                     target={element.target}
                     className={linkClassName}
-                    onClick={this._handleLinkClick}
+                    onClick={isButton ? this._handleButtonClick : this._handleLinkClick}
                     onRendered={handleRendered}
                     onHover={onHover}
                 />
@@ -3885,6 +3923,12 @@ class Phosphor extends Component<PhosphorProps, AppState> {
         }) || linkTargets.find((element) => typeof element.shiftKey !== "boolean") || null;
     }
 
+    // A button always goes to its target screen, even from inside a file
+    // system (where links open their target in place).
+    private _handleButtonClick(target: string | any[], shiftKey: boolean): void {
+        this._handleLinkClick(target, shiftKey, false);
+    }
+
     // inPlace: inside a file system, open screens there (files in the body,
     // "filesystem" screens as subfolders) instead of navigating away. The
     // folder column's buttons pass false.
@@ -3925,7 +3969,8 @@ class Phosphor extends Component<PhosphorProps, AppState> {
                 return;
             }
 
-            if (linkTarget.type === "href") {
+            // "hyperlink" (older modules: "href")
+            if (linkTarget.type === "hyperlink" || linkTarget.type === "href") {
                 // script data is untrusted: only http(s)/mailto/tel, and never hand
                 // the opened page a reference back to this window
                 openExternalUrl(linkTarget.target);

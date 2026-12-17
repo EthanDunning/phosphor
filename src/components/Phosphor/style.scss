@@ -131,6 +131,18 @@
     white-space: pre-wrap;
 }
 
+// "button" elements: a boxed link that always changes screen. The box is
+// there while the label types out, too.
+.__button__,
+.__link__.__button__ {
+    display: inline-block;
+    box-sizing: border-box;
+    max-width: 100%;
+    margin: 0.15em 0;
+    padding: 0 0.5em;
+    border: 1px solid currentColor;
+}
+
 .underline {
     text-decoration: underline;
 }
