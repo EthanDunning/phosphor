@@ -16,87 +16,166 @@
             "content": [
                 {
                     "type": "text",
-                    "className": "alert",
-                    "text": "=== PHOSPHOR SAMPLE MODULE ==="
+                    "text": "PHOSPHOR SAMPLE MODULE",
+                    "className": "alert"
                 },
                 "",
-                "This guide covers modules, reload behavior, creator workflow, and flow testing.",
+                "A reference manual for Phosphor. Each section explains one part of",
+                "the app or the module format and shows it working. This module's",
+                "own JSON (src/data/sample.json) is a working example of all of it.",
+                "",
+                "Read in order with NEXT at the bottom of each page, or choose a",
+                "section below.",
+                "",
                 {
                     "type": "text",
-                    "className": "notice",
-                    "text": "Use this as a template and feature reference."
-                },
-                "",
-                "Sections:",
-                {
-                    "type": "link",
-                    "text": "> WHAT'S NEW IN v10.0",
-                    "target": "whats-new"
+                    "text": "CONTENTS",
+                    "className": "system"
                 },
                 {
                     "type": "link",
-                    "text": "> USING THE APP",
+                    "text": "> 1. USING THE APP",
                     "target": "using-app"
                 },
                 {
                     "type": "link",
-                    "text": "> KEYBOARD SHORTCUTS",
+                    "text": "      > 1.1 KEYBOARD SHORTCUTS",
                     "target": "keybinds"
                 },
                 {
                     "type": "link",
-                    "text": "> MODULES + LIBRARY WORKFLOW",
+                    "text": "> 2. MODULES + THE LIBRARY",
                     "target": "modules-workflow"
                 },
                 {
                     "type": "link",
-                    "text": "> MODULE CREATOR WORKFLOW",
+                    "text": "> 3. THE MODULE CREATOR",
                     "target": "creator-workflow"
                 },
                 {
                     "type": "link",
-                    "text": "> MODULE STRUCTURE",
+                    "text": "> 4. MODULE STRUCTURE",
                     "target": "script-structure"
                 },
                 {
                     "type": "link",
-                    "text": "> ELEMENT TYPES + LIVE EXAMPLES",
+                    "text": "      > 4.1 STATIC SCREEN EXAMPLE",
+                    "target": "static-reference"
+                },
+                {
+                    "type": "link",
+                    "text": "> 5. ELEMENTS",
                     "target": "element-types"
                 },
                 {
                     "type": "link",
-                    "text": "> FILE SYSTEM SCREENS",
-                    "target": "filesystem-intro"
+                    "text": "      > 5.1 LIVE EXAMPLES OF EVERY ELEMENT",
+                    "target": "live-elements"
                 },
                 {
                     "type": "link",
-                    "text": "> DATA TABLES",
-                    "target": "data-tables"
+                    "text": "      > 5.2 MARKDOWN FORMATTING",
+                    "target": "markdown-demo"
                 },
                 {
                     "type": "link",
-                    "text": "> IMAGES + CLASS NAMES",
+                    "text": "      > 5.3 TOGGLE, LIST + DROPDOWN STATES",
+                    "target": "state-behaviors"
+                },
+                {
+                    "type": "link",
+                    "text": "> 6. TEXT STYLES",
+                    "target": "text-styles"
+                },
+                {
+                    "type": "link",
+                    "text": "      > 6.1 SCREEN FONT SIZE EXAMPLE",
+                    "target": "text-styles-screen"
+                },
+                {
+                    "type": "link",
+                    "text": "> 7. IMAGES",
                     "target": "images"
                 },
                 {
                     "type": "link",
-                    "text": "> PROMPT BEHAVIOR",
+                    "text": "      > 7.1 BLEND MODES",
+                    "target": "images-blend"
+                },
+                {
+                    "type": "link",
+                    "text": "      > 7.2 DARKENING MODES + BACKGROUNDS",
+                    "target": "images-dark"
+                },
+                {
+                    "type": "link",
+                    "text": "      > 7.3 BACKGROUND COLORS + COMBINED CLASSES",
+                    "target": "images-backdrops"
+                },
+                {
+                    "type": "link",
+                    "text": "      > 7.4 ANIMATED GIFS",
+                    "target": "images-animated"
+                },
+                {
+                    "type": "link",
+                    "text": "> 8. DATA TABLES",
+                    "target": "data-tables"
+                },
+                {
+                    "type": "link",
+                    "text": "> 9. FILE-SYSTEM SCREENS",
+                    "target": "filesystem-intro"
+                },
+                {
+                    "type": "link",
+                    "text": "      > 9.1 LIVE FILE SYSTEM",
+                    "target": "file-system-demo"
+                },
+                {
+                    "type": "link",
+                    "text": "> 10. PROMPTS + LOGINS",
                     "target": "prompt-behavior"
                 },
                 {
                     "type": "link",
-                    "text": "> LINK TARGETS + ACTIONS + DIALOGS",
+                    "text": "      > 10.1 PROMPT COMMAND ACTIONS",
+                    "target": "prompt-actions"
+                },
+                {
+                    "type": "link",
+                    "text": "      > 10.2 LOGIN OPTIONS",
+                    "target": "login-demo"
+                },
+                {
+                    "type": "link",
+                    "text": "> 11. LINKS, ACTIONS + DIALOGS",
                     "target": "links-dialogs"
                 },
                 {
                     "type": "link",
-                    "text": "> ADVANCED OPTIONS",
+                    "text": "> 12. ADVANCED OPTIONS",
                     "target": "advanced-options"
                 },
                 {
                     "type": "link",
-                    "text": "> FINAL CHECKLIST",
+                    "text": "      > 12.1 SCREEN TEXT SPEED",
+                    "target": "speed-demo"
+                },
+                {
+                    "type": "link",
+                    "text": "      > 12.2 AUTO-ADVANCE (onDone)",
+                    "target": "auto-advance-demo"
+                },
+                {
+                    "type": "link",
+                    "text": "> 13. FINAL CHECKLIST",
                     "target": "final-checklist"
+                },
+                {
+                    "type": "link",
+                    "text": "> APPENDIX: CHANGES IN v10.0",
+                    "target": "whats-new"
                 }
             ]
         },
@@ -106,44 +185,80 @@
             "content": [
                 {
                     "type": "text",
-                    "text": "SECTION: USING THE APP",
+                    "text": "1. USING THE APP",
                     "className": "alert"
                 },
                 "",
-                "Header controls:",
-                "- MODULE: switch between built-in, local and online modules, upload",
-                "  JSON, or start a + NEW MODULE",
-                "- CREATOR: edit the active module in the Module Creator",
-                "- MY MODULES: your modules, subscriptions and Show in Menu choices",
+                {
+                    "type": "text",
+                    "text": "THE HEADER",
+                    "className": "system"
+                },
+                "- MODULE: switch modules, upload a JSON file, or start an empty",
+                "  module with + NEW MODULE",
+                "- CREATOR: open the Module Creator on the active module",
+                "- MY MODULES: your modules and subscriptions, and which of them",
+                "  appear in the MODULE menu (Show in Menu)",
                 "- LIBRARY: browse, rate and subscribe to published modules",
-                "- OPTIONS: sound, header, print, reload, clear local data, reset, theme",
-                "- SUPPORT: HELP (every keyboard shortcut), feedback, donate, GitHub",
-                "- SIGN IN / PROFILE: email, username, account ID, sign out",
-                "- On narrow screens these fold into the MENU button",
-                "",
-                "Feedback:",
-                "- SUPPORT > FEEDBACK sends a bug report, feature request or general feedback",
-                "- MY FEEDBACK lists what you've sent, its status, and any reply",
-                "- A number on SUPPORT means an admin has replied",
-                "",
-                "Phones and tablets:",
-                "- Tap a prompt, login or table QUERY line to bring up the keyboard",
-                "- Tap anywhere else to close it",
-                "",
-                "Preview mode details:",
-                "- Header shows [PREVIEW MODE] + [RETURN TO CREATOR]",
-                "- Flow runs in the real terminal renderer",
-                "- Use it before publishing modules",
+                "- OPTIONS: sound, header, print, reload, clear local data, reset,",
+                "  and the color theme",
+                "- SUPPORT: help, feedback, donate and GitHub",
+                "- SIGN IN / PROFILE: Google sign-in; PROFILE shows your username",
+                "  and account ID",
+                "On narrow screens these controls are under the MENU button.",
                 "",
                 {
-                    "type": "link",
-                    "text": "> KEYBOARD SHORTCUTS",
-                    "target": "keybinds"
+                    "type": "text",
+                    "text": "THEMES",
+                    "className": "system"
+                },
+                "Blue, Amber, Green, White and Light are built in. A module can set",
+                "its own colors with a custom theme (see 4. MODULE STRUCTURE).",
+                "Shift-click or Ctrl-click CUSTOM under OPTIONS > THEME to copy the",
+                "current theme's colors into it.",
+                "",
+                {
+                    "type": "text",
+                    "text": "FEEDBACK",
+                    "className": "system"
+                },
+                "- SUPPORT > FEEDBACK sends a bug report, feature request or comment",
+                "- SUPPORT > MY FEEDBACK lists what you have sent, its status and any",
+                "  reply. A number on SUPPORT means there is a new reply.",
+                "",
+                {
+                    "type": "text",
+                    "text": "PHONES AND TABLETS",
+                    "className": "system"
+                },
+                "- Tap a prompt, login or table QUERY line to open the keyboard; tap",
+                "  anywhere else to close it",
+                "- Press and hold does what Shift-click does on a computer",
+                "",
+                {
+                    "type": "text",
+                    "text": "PREVIEW MODE",
+                    "className": "system"
+                },
+                "PREVIEW in the Module Creator runs your module in the real terminal.",
+                "While it runs, the header shows [PREVIEW MODE] and",
+                "[RETURN TO CREATOR].",
+                "",
+                {
+                    "type": "text",
+                    "text": "IN THIS SECTION",
+                    "className": "system"
                 },
                 {
                     "type": "link",
-                    "text": "> NEXT: MODULES + LIBRARY WORKFLOW",
-                    "target": "modules-workflow"
+                    "text": "> 1.1 KEYBOARD SHORTCUTS",
+                    "target": "keybinds"
+                },
+                "",
+                {
+                    "type": "link",
+                    "text": "> NEXT: 1.1 KEYBOARD SHORTCUTS",
+                    "target": "keybinds"
                 },
                 {
                     "type": "link",
@@ -159,7 +274,7 @@
                 {
                     "type": "text",
                     "className": "alert",
-                    "text": "SECTION: KEYBOARD SHORTCUTS"
+                    "text": "1.1 KEYBOARD SHORTCUTS"
                 },
                 "",
                 "Every shortcut the app listens for (SUPPORT > HELP shows this too).",
@@ -248,7 +363,12 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> PREVIOUS: USING THE APP",
+                    "text": "> NEXT: 2. MODULES + THE LIBRARY",
+                    "target": "modules-workflow"
+                },
+                {
+                    "type": "link",
+                    "text": "> PREVIOUS: 1. USING THE APP",
                     "target": "using-app"
                 },
                 {
@@ -264,43 +384,70 @@
             "content": [
                 {
                     "type": "text",
-                    "text": "SECTION: MODULES + LIBRARY WORKFLOW",
+                    "text": "2. MODULES + THE LIBRARY",
                     "className": "alert"
                 },
                 "",
-                "Visibility modes:",
-                "- private: visible only to your account",
-                "- unlisted: available through direct link and hidden from library listings",
-                "- public: visible in the library and shareable",
+                {
+                    "type": "text",
+                    "text": "SAVING AND PUBLISHING",
+                    "className": "system"
+                },
+                "Modules you create or upload are saved in this browser. Sign in to",
+                "save them to your account and publish them.",
                 "",
-                "MY MODULES panel:",
-                "- My Modules: load, view in library, copy link, Manage > Edit Details",
-                "- Subscribed Modules: load, view in library",
-                "- Show in Menu checkboxes decide what appears in the MODULE menu;",
-                "  your choices are saved to your account, so they follow you",
+                {
+                    "type": "text",
+                    "text": "VISIBILITY",
+                    "className": "system"
+                },
+                "- private: only you can open it",
+                "- unlisted: anyone with the link can open it; it is not listed in",
+                "  the Library",
+                "- public: listed in the Library",
                 "",
-                "Library:",
-                "- OPTIONS > Web View (the default) or Terminal View",
-                "- Search, sort, subscribe, and rate 1-5 (Remove rating takes it back)",
+                {
+                    "type": "text",
+                    "text": "MY MODULES",
+                    "className": "system"
+                },
+                "- My Modules: load, view in the Library, copy the link, and",
+                "  Manage > Edit Details",
+                "- Subscribed Modules: modules you subscribed to in the Library",
+                "- Show in Menu: choose which modules appear in the MODULE menu.",
+                "  The choice is saved to your account.",
+                "",
+                {
+                    "type": "text",
+                    "text": "THE LIBRARY",
+                    "className": "system"
+                },
+                "- Search, sort, subscribe, and rate from 1 to 5 stars",
+                "- Remove rating takes your rating back",
                 "- Public and unlisted modules have share links",
+                "- OPTIONS switches between Web View and Terminal View",
                 "",
-                "Usernames and credits:",
-                "- Every account gets a random username. You're asked once to keep it",
-                "  or choose your own, and can change it any time under PROFILE",
-                "- The Library shows modules as \"By <username>\"",
-                "- Credit co-authors under Edit Details by pasting their account ID",
-                "  (they copy it from PROFILE > ACCOUNT ID). Anyone credited can",
-                "  remove themselves",
+                {
+                    "type": "text",
+                    "text": "USERNAMES AND CREDITS",
+                    "className": "system"
+                },
+                "- Every account starts with a random username. You can keep it or",
+                "  choose your own, and change it any time under PROFILE.",
+                "- The Library shows modules as \"By <username>\".",
+                "- To credit a co-author, paste their account ID into Edit Details.",
+                "  They can copy it from PROFILE. A credited co-author can remove",
+                "  themselves.",
                 "",
                 {
                     "type": "link",
-                    "text": "> NEXT: MODULE CREATOR WORKFLOW",
+                    "text": "> NEXT: 3. THE MODULE CREATOR",
                     "target": "creator-workflow"
                 },
                 {
                     "type": "link",
-                    "text": "> PREVIOUS: USING THE APP",
-                    "target": "using-app"
+                    "text": "> PREVIOUS: 1.1 KEYBOARD SHORTCUTS",
+                    "target": "keybinds"
                 },
                 {
                     "type": "link",
@@ -315,44 +462,51 @@
             "content": [
                 {
                     "type": "text",
-                    "className": "alert",
-                    "text": "SECTION: MODULE CREATOR WORKFLOW"
+                    "text": "3. THE MODULE CREATOR",
+                    "className": "alert"
                 },
-                "",
-                "1) Open CREATOR from header.",
-                "2) Use NEW MODULE to start clean, or edit the active module.",
-                "3) Build screens from the left list; dialogs are in a dedicated list mode.",
-                "4) Add elements from the Add Element menu.",
-                "5) Use [CONFIG: ON/OFF] to show or hide module config fields.",
-                "6) Use [SCHEMA] to inspect connection flow across screens/dialogs.",
-                "7) PREVIEW in runtime, then APPLY TO APP.",
-                "8) Save it online (or update it) from the MY MODULES panel.",
-                "",
-                "Editor helpers:",
-                "- Data Table: [GRID] edits it like a spreadsheet, [TEXT] for pasting",
-                "  pipe-separated rows (a | b | c >> screen-id)",
-                "- Class Names: chips. + ADD CLASS adds one, x removes it; a new color",
-                "  or blend mode replaces the old one",
-                "- Images: a Background field so blend modes work on dark themes",
-                "- Color classes show their color, e.g. alert (red). + new custom color",
-                "  makes your own; CONFIG > Custom Colors lists and edits them",
-                "- Text Align, Text Speed and Font Size sit on one row; Font Size is",
-                "  also on the CONFIG, screen and dialog settings",
                 "",
                 {
                     "type": "text",
-                    "className": "notice",
-                    "text": "Use Creator for quick iteration, flow debugging, and module publishing."
+                    "text": "BUILDING A MODULE",
+                    "className": "system"
                 },
+                "1) Open CREATOR in the header, or MODULE > + NEW MODULE for an",
+                "   empty module.",
+                "2) Screens are listed on the left. Switch the list to dialogs to",
+                "   edit dialogs.",
+                "3) Add elements with + ADD ELEMENT and edit them in the form.",
+                "4) [CONFIG: ON/OFF] shows the module's settings.",
+                "5) [SCHEMA] draws how screens and dialogs connect.",
+                "6) PREVIEW runs the module; APPLY TO APP makes it the active module.",
+                "7) Save or publish it from MY MODULES.",
+                "",
+                {
+                    "type": "text",
+                    "text": "EDITOR FIELDS",
+                    "className": "system"
+                },
+                "- Class Names: each class is a chip. + ADD CLASS adds one and x",
+                "  removes it. Color classes show their color, e.g. alert (red).",
+                "  Choosing a second color or blend mode replaces the first.",
+                "- + new custom color (in the class list) or CONFIG > Custom Colors",
+                "  defines your own color classes.",
+                "- Text Align, Text Speed and Font Size share one row. Screens,",
+                "  dialogs and CONFIG have a default Font Size as well.",
+                "- Images have a Background field for the darkening blend modes.",
+                "- Data tables: [GRID] edits cells like a spreadsheet; [TEXT] takes",
+                "  pipe-separated rows for pasting (a | b | c >> screen-id).",
+                "- Links and buttons: each target has a type (link, dialog, action",
+                "  or hyperlink) and a Shift / Ctrl / Long Press setting.",
                 "",
                 {
                     "type": "link",
-                    "text": "> NEXT: MODULE STRUCTURE",
+                    "text": "> NEXT: 4. MODULE STRUCTURE",
                     "target": "script-structure"
                 },
                 {
                     "type": "link",
-                    "text": "> PREVIOUS: MODULES + LIBRARY",
+                    "text": "> PREVIOUS: 2. MODULES + THE LIBRARY",
                     "target": "modules-workflow"
                 },
                 {
@@ -368,7 +522,7 @@
             "content": [
                 {
                     "type": "text",
-                    "text": "SECTION: MODULE STRUCTURE",
+                    "text": "4. MODULE STRUCTURE",
                     "className": "alert"
                 },
                 "",
@@ -382,13 +536,16 @@
                 "Config options:",
                 "  name, author ........ shown in the header and the Library",
                 "  theme ............... blue, amber, green, white, light, or custom",
-                "  customTheme ......... colors when theme is \"custom\" (bgHex, fgHex, ...)",
-                "  defaultTextSpeed .... ms per typed character, whole module",
+                "  customTheme ......... colors when theme is \"custom\": bgHex, fgHex,",
+                "                        textHex, alertHex, noticeHex, emphasisHex,",
+                "                        systemHex, hyperlinkHex",
+                "  defaultTextSpeed .... ms per typed character (lower is faster)",
                 "  defaultFontSize ..... text size in pt (27 = normal), whole module",
                 "  customColors ........ your own color classes, e.g. { \"toxic\": \"#88ff00\" }",
                 "  terminalType ........ \"alien\" wraps every screen in file-system chrome",
                 "  alien.title ......... default title bar text for that chrome",
-                "  script .............. id of optional module code (see ADVANCED)",
+                "  script .............. id of module code (built-in modules only;",
+                "                        see 12. ADVANCED OPTIONS)",
                 "",
                 "Screen shape:",
                 "{",
@@ -402,21 +559,29 @@
                 "  \"headerTitle\": \"...\"      (file-system title bar text)",
                 "}",
                 "",
-                "screen = progressive render, static = immediate render",
-                "filesystem = three-region file browser (see FILE SYSTEM SCREENS)",
+                "screen: elements type out one after another",
+                "static: everything appears at once",
+                "filesystem: a file browser (see 9. FILE-SYSTEM SCREENS)",
+                "",
+                {
+                    "type": "text",
+                    "text": "IN THIS SECTION",
+                    "className": "system"
+                },
                 {
                     "type": "link",
-                    "text": "> VIEW STATIC SCREEN EXAMPLE",
+                    "text": "> 4.1 STATIC SCREEN EXAMPLE",
+                    "target": "static-reference"
+                },
+                "",
+                {
+                    "type": "link",
+                    "text": "> NEXT: 4.1 STATIC SCREEN EXAMPLE",
                     "target": "static-reference"
                 },
                 {
                     "type": "link",
-                    "text": "> NEXT: ELEMENT TYPES",
-                    "target": "element-types"
-                },
-                {
-                    "type": "link",
-                    "text": "> PREVIOUS: CREATOR WORKFLOW",
+                    "text": "> PREVIOUS: 3. THE MODULE CREATOR",
                     "target": "creator-workflow"
                 },
                 {
@@ -432,6 +597,12 @@
             "content": [
                 {
                     "type": "text",
+                    "text": "4.1 STATIC SCREEN EXAMPLE",
+                    "className": "alert"
+                },
+                "",
+                {
+                    "type": "text",
                     "className": "notice",
                     "text": "This is a static screen."
                 },
@@ -439,7 +610,12 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> BACK TO MODULE STRUCTURE",
+                    "text": "> NEXT: 5. ELEMENTS",
+                    "target": "element-types"
+                },
+                {
+                    "type": "link",
+                    "text": "> PREVIOUS: 4. MODULE STRUCTURE",
                     "target": "script-structure"
                 },
                 {
@@ -456,7 +632,7 @@
                 {
                     "type": "text",
                     "className": "alert",
-                    "text": "SECTION: ELEMENT TYPES"
+                    "text": "5. ELEMENTS"
                 },
                 "",
                 "Element map (creator label -> JSON shape):",
@@ -464,8 +640,8 @@
                 "- Text Block / Alert / Notice / Emphasis / System -> { \"type\": \"text\", \"text\": \"...\" }",
                 "- Link -> { \"type\": \"link\", \"text\": \"...\", \"target\": \"screenId\" | [targets] }",
                 "- Button (Go to Screen) -> { \"type\": \"button\", \"text\": \"...\", \"target\": \"screenId\" }",
-                "  like a link, drawn as a box, and it always changes screen, even",
-                "  from inside a file system (where links open in place)",
+                "  a link drawn as a box. It always changes screen, so inside a file",
+                "  system (where links open in place) it is the way to leave",
                 "- Bitmap/Image -> { \"type\": \"bitmap\" | \"image\", \"src\": \"...\" }",
                 "- Data Table -> { \"type\": \"table\", \"columns\": [...], \"rows\": [...] }",
                 "- Prompt Input -> { \"type\": \"prompt\", \"prompt\": \"...\", \"caseSensitive\": true|false, \"cursor\": true|false, \"commands\": [...] }",
@@ -475,43 +651,47 @@
                 "- Dropdown -> { \"type\": \"dropdown\", \"states\": [...] }",
                 "- Report Composer -> { \"type\": \"reportComposer\", \"titleTemplate\": \"...\", \"template\": \"...\" }",
                 "- Report List -> { \"type\": \"reportList\", \"composerId\": \"...\" }",
-                "- Dialog Link (+ Dialog) -> link target entry { \"type\": \"dialog\", \"target\": \"dialogId\" } + dialogs[] row",
+                "- Dialog Link (+ Dialog) -> a link target entry { \"type\": \"dialog\", \"target\": \"dialogId\" } plus a dialogs[] entry",
                 "- Mainframe Game -> { \"type\": \"mainframegame\" } (the APHELION arena game;",
                 "  finishing it plays a terminal-shutdown ending, so it isn't demoed here)",
+                "",
+                "Other accepted names: \"image\" for bitmap, \"datatable\" for table,",
+                "and \"href\" for link (used by older modules).",
                 "",
                 "On any element:",
                 "- className, align, speed, fontSize, loop (see ADVANCED OPTIONS)",
                 "- scriptId: a name the module's code uses to find and change it",
                 "",
                 {
+                    "type": "text",
+                    "text": "IN THIS SECTION",
+                    "className": "system"
+                },
+                {
                     "type": "link",
-                    "text": "> LIVE ELEMENT EXAMPLES",
+                    "text": "> 5.1 LIVE EXAMPLES OF EVERY ELEMENT",
                     "target": "live-elements"
                 },
                 {
                     "type": "link",
-                    "text": "> MARKDOWN FORMATTING",
+                    "text": "> 5.2 MARKDOWN FORMATTING",
                     "target": "markdown-demo"
                 },
                 {
                     "type": "link",
-                    "text": "> TOGGLE / LIST / DROPDOWN BEHAVIORS",
+                    "text": "> 5.3 TOGGLE, LIST + DROPDOWN STATES",
                     "target": "state-behaviors"
                 },
+                "",
                 {
                     "type": "link",
-                    "text": "> FONT SIZES + CUSTOM COLORS",
-                    "target": "text-styles"
+                    "text": "> NEXT: 5.1 LIVE EXAMPLES OF EVERY ELEMENT",
+                    "target": "live-elements"
                 },
                 {
                     "type": "link",
-                    "text": "> NEXT: PROMPT BEHAVIOR",
-                    "target": "prompt-behavior"
-                },
-                {
-                    "type": "link",
-                    "text": "> PREVIOUS: MODULE STRUCTURE",
-                    "target": "script-structure"
+                    "text": "> PREVIOUS: 4.1 STATIC SCREEN EXAMPLE",
+                    "target": "static-reference"
                 },
                 {
                     "type": "link",
@@ -526,8 +706,8 @@
             "content": [
                 {
                     "type": "text",
-                    "className": "notice",
-                    "text": "LIVE ELEMENT EXAMPLES (ALL ELEMENT TYPES)"
+                    "text": "5.1 LIVE EXAMPLES OF EVERY ELEMENT",
+                    "className": "alert"
                 },
                 "",
                 {
@@ -617,7 +797,6 @@
                     "type": "bitmap",
                     "src": "img/ypsilon-map.png",
                     "scale": 0.45
-
                 },
                 "Lighten",
                 {
@@ -633,7 +812,11 @@
                     "className": "monochrome",
                     "scale": 0.45
                 },
-                { "type": "link", "text": "> MORE: ALL IMAGE CLASS NAMES", "target": "images" },
+                {
+                    "type": "link",
+                    "text": "> MORE: ALL IMAGE CLASS NAMES",
+                    "target": "images"
+                },
                 "",
                 {
                     "type": "text",
@@ -704,6 +887,7 @@
                     "className": "system",
                     "text": "[ELEMENT: LOGIN OBJECT]"
                 },
+                "demo / letmein (see 10.2 LOGIN OPTIONS)",
                 {
                     "type": "login",
                     "usernamePrompt": "user> ",
@@ -730,6 +914,9 @@
                     "className": "system",
                     "text": "[ELEMENT: REPORT COMPOSER OBJECT]"
                 },
+                "Lets the reader write a report that is saved in this browser.",
+                "composerId names the collection, titleTemplate and template fill",
+                "it in, and saveTarget / cancelTarget are the screens opened after.",
                 {
                     "type": "reportComposer",
                     "composerId": "sampleComposer",
@@ -743,6 +930,7 @@
                     "className": "system",
                     "text": "[ELEMENT: REPORT LIST OBJECT]"
                 },
+                "Lists the saved reports for a composerId (emptyText when none).",
                 {
                     "type": "reportList",
                     "composerId": "sampleComposer",
@@ -751,13 +939,13 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> RETURN TO ELEMENT TYPES",
-                    "target": "element-types"
+                    "text": "> NEXT: 5.2 MARKDOWN FORMATTING",
+                    "target": "markdown-demo"
                 },
                 {
                     "type": "link",
-                    "text": "> NEXT: PROMPT BEHAVIOR",
-                    "target": "prompt-behavior"
+                    "text": "> PREVIOUS: 5. ELEMENTS",
+                    "target": "element-types"
                 },
                 {
                     "type": "link",
@@ -780,7 +968,7 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> RETURN TO LIVE ELEMENT EXAMPLES",
+                    "text": "> BACK TO 5.1 LIVE EXAMPLES",
                     "target": "live-elements"
                 },
                 {
@@ -796,9 +984,16 @@
             "content": [
                 {
                     "type": "text",
-                    "className": "alert",
-                    "text": "SECTION: PROMPT BEHAVIOR"
+                    "text": "10. PROMPTS + LOGINS",
+                    "className": "alert"
                 },
+                "",
+                "A prompt element is a command line. Its properties:",
+                "- prompt: the text before the input, e.g. \"cmd> \"",
+                "- commands: [{ \"command\": \"help\", \"action\": { ... } }]",
+                "- caseSensitive: true unless set to false",
+                "- cursor: true shows a block cursor",
+                "- allowFreeInput + inputAction: accept any text, not only commands",
                 "",
                 "Prompt #1 (case-sensitive, default):",
                 "- command must match exactly: ExactCase",
@@ -851,25 +1046,32 @@
                     "text": "> VIEW USER LOG ENTRIES",
                     "target": "shipLogEntries"
                 },
+                "",
+                {
+                    "type": "text",
+                    "text": "IN THIS SECTION",
+                    "className": "system"
+                },
                 {
                     "type": "link",
-                    "text": "> PROMPT COMMAND ACTIONS (help / home / back / debug)",
+                    "text": "> 10.1 PROMPT COMMAND ACTIONS",
                     "target": "prompt-actions"
                 },
                 {
                     "type": "link",
-                    "text": "> LOGIN OPTIONS (noMatchTarget + credential actions)",
+                    "text": "> 10.2 LOGIN OPTIONS",
                     "target": "login-demo"
                 },
+                "",
                 {
                     "type": "link",
-                    "text": "> NEXT: LINK TARGETS + ACTIONS",
-                    "target": "links-dialogs"
+                    "text": "> NEXT: 10.1 PROMPT COMMAND ACTIONS",
+                    "target": "prompt-actions"
                 },
                 {
                     "type": "link",
-                    "text": "> PREVIOUS: ELEMENT TYPES",
-                    "target": "element-types"
+                    "text": "> PREVIOUS: 9. FILE-SYSTEM SCREENS",
+                    "target": "filesystem-intro"
                 },
                 {
                     "type": "link",
@@ -893,7 +1095,7 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> BACK TO PROMPT BEHAVIOR",
+                    "text": "> BACK TO 10. PROMPTS + LOGINS",
                     "target": "prompt-behavior"
                 },
                 {
@@ -910,7 +1112,7 @@
                 {
                     "type": "text",
                     "className": "alert",
-                    "text": "SECTION: LINK TARGETS + ACTIONS + DIALOGS"
+                    "text": "11. LINKS, ACTIONS + DIALOGS"
                 },
                 "",
                 "Link target forms:",
@@ -921,13 +1123,18 @@
                 "- { type: \"link\", target: \"screenId\" }",
                 "- { type: \"dialog\", target: \"dialogId\" }",
                 "- { type: \"hyperlink\", target: \"https://...\" } opens a web page",
-                "  (older modules may say \"href\"; it still works)",
-                "- { type: \"action\", action: \"back\"|\"dialog\"|\"resetState\", target?: \"screenId\" }",
+                "  (\"href\" is accepted as an older name)",
+                "- { type: \"action\", action: \"...\", target?: \"...\" }",
+                "    back: the previous screen (target if there is none)",
+                "    resetState: clear the module's saved progress, then open target",
+                "    dialog: open the dialog named in target",
                 "- add \"shiftKey\": true / false to pick an entry by Shift/Ctrl+click",
                 "",
                 "Dialogs (dialogs[] entries with type \"alert\"):",
                 "- content: strings, text objects, bitmaps and prompts",
                 "- \"showActions\": true + \"actions\": [{ \"label\", \"target\"? }] adds buttons",
+                "- \"defaultFontSize\" sets the size of the dialog's text",
+                "- ENTER, ESC or a click closes a dialog",
                 "",
                 {
                     "type": "link",
@@ -1000,13 +1207,13 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> NEXT: ADVANCED OPTIONS",
+                    "text": "> NEXT: 12. ADVANCED OPTIONS",
                     "target": "advanced-options"
                 },
                 {
                     "type": "link",
-                    "text": "> PREVIOUS: PROMPT BEHAVIOR",
-                    "target": "prompt-behavior"
+                    "text": "> PREVIOUS: 10.2 LOGIN OPTIONS",
+                    "target": "login-demo"
                 },
                 {
                     "type": "link",
@@ -1021,13 +1228,13 @@
             "content": [
                 {
                     "type": "text",
-                    "className": "alert",
-                    "text": "SECTION: ADVANCED OPTIONS"
+                    "text": "12. ADVANCED OPTIONS",
+                    "className": "alert"
                 },
                 "",
                 "Useful optional properties:",
-                "- speed (per-element typing speed)",
-                "- defaultTextSpeed (screen or config level)",
+                "- speed: ms per typed character for one element (lower is faster)",
+                "- defaultTextSpeed: the same, for a screen or the whole module",
                 "- loop (repeat object elements N times)",
                 "- onDone (auto-advance with optional delayMs)",
                 "- allowFreeInput + inputAction + caseSensitive on prompts",
@@ -1052,19 +1259,19 @@
                     "align": "right"
                 },
                 "",
-                "Slow line:",
+                "Slow line (speed: 120):",
                 {
                     "type": "text",
                     "text": "SYSTEM CHECK...",
-                    "speed": 0.25
+                    "speed": 120
                 },
-                "Fast line:",
+                "Fast line (speed: 2):",
                 {
                     "type": "text",
                     "text": "CHECK COMPLETE.",
-                    "speed": 4
+                    "speed": 2
                 },
-                "Loop separator:",
+                "Loop separator (loop: 30):",
                 {
                     "type": "text",
                     "text": "-",
@@ -1072,28 +1279,29 @@
                 },
                 "",
                 {
-                    "type": "link",
-                    "text": "> WATCH onDone AUTO-ADVANCE",
-                    "target": "auto-advance-demo"
+                    "type": "text",
+                    "text": "IN THIS SECTION",
+                    "className": "system"
                 },
                 {
                     "type": "link",
-                    "text": "> PER-SCREEN TEXT SPEED (defaultTextSpeed: 80)",
+                    "text": "> 12.1 SCREEN TEXT SPEED",
                     "target": "speed-demo"
                 },
                 {
                     "type": "link",
-                    "text": "> FONT SIZES + CUSTOM COLORS",
-                    "target": "text-styles"
+                    "text": "> 12.2 AUTO-ADVANCE (onDone)",
+                    "target": "auto-advance-demo"
+                },
+                "",
+                {
+                    "type": "link",
+                    "text": "> NEXT: 12.1 SCREEN TEXT SPEED",
+                    "target": "speed-demo"
                 },
                 {
                     "type": "link",
-                    "text": "> NEXT: FINAL CHECKLIST",
-                    "target": "final-checklist"
-                },
-                {
-                    "type": "link",
-                    "text": "> PREVIOUS: LINKS + ACTIONS",
+                    "text": "> PREVIOUS: 11. LINKS, ACTIONS + DIALOGS",
                     "target": "links-dialogs"
                 },
                 {
@@ -1137,12 +1345,12 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> RETURN TO ADVANCED OPTIONS",
+                    "text": "> BACK TO 12. ADVANCED OPTIONS",
                     "target": "advanced-options"
                 },
                 {
                     "type": "link",
-                    "text": "> GO TO FINAL CHECKLIST",
+                    "text": "> NEXT: 13. FINAL CHECKLIST",
                     "target": "final-checklist"
                 },
                 {
@@ -1159,7 +1367,7 @@
                 {
                     "type": "text",
                     "className": "alert",
-                    "text": "SECTION: FILE SYSTEM SCREENS"
+                    "text": "9. FILE-SYSTEM SCREENS"
                 },
                 "",
                 "A screen with \"type\": \"filesystem\" renders a three-region file",
@@ -1191,11 +1399,11 @@
                 {
                     "type": "text",
                     "className": "system",
-                    "text": "[BEHAVIOUR]"
+                    "text": "[BEHAVIOR]"
                 },
                 "- info file: if a folder's target has text as well as links, that",
                 "  text becomes a file named after the folder, listed first",
-                "- buttons: a folder or file whose target is an ARRAY navigates or",
+                "- array targets: a folder or file whose target is an ARRAY navigates or",
                 "  runs an action instead of opening content, e.g.",
                 "  \"target\": [ { \"type\": \"action\", \"action\": \"back\" } ]",
                 "- a FILE button whose chosen target is a screen opens it in place,",
@@ -1220,15 +1428,28 @@
                 "same chrome, so classic screens sit inside the framed viewport too.",
                 "It is not required: a \"filesystem\" screen brings its own chrome.",
                 "",
+                "Keys for file-system screens are listed in 1.1 KEYBOARD SHORTCUTS.",
+                "",
                 {
-                    "type": "link",
-                    "text": "> OPEN THE LIVE FILE SYSTEM",
-                    "target": "file-system-demo"
+                    "type": "text",
+                    "text": "IN THIS SECTION",
+                    "className": "system"
                 },
                 {
                     "type": "link",
-                    "text": "> KEYBOARD SHORTCUTS",
-                    "target": "keybinds"
+                    "text": "> 9.1 LIVE FILE SYSTEM",
+                    "target": "file-system-demo"
+                },
+                "",
+                {
+                    "type": "link",
+                    "text": "> NEXT: 10. PROMPTS + LOGINS",
+                    "target": "prompt-behavior"
+                },
+                {
+                    "type": "link",
+                    "text": "> PREVIOUS: 8. DATA TABLES",
+                    "target": "data-tables"
                 },
                 {
                     "type": "link",
@@ -1242,11 +1463,31 @@
             "type": "filesystem",
             "headerTitle": "PHOSPHOR FILE SYSTEM",
             "content": [
-                { "type": "link", "text": "OVERVIEW", "target": "fs-overview" },
-                { "type": "link", "text": "PERSONNEL", "target": "fs-personnel" },
-                { "type": "link", "text": "GALLERY", "target": "fs-gallery" },
-                { "type": "link", "text": "MANIFEST", "target": "fs-manifest" },
-                { "type": "button", "text": "‹ EXIT TO GUIDE", "target": "filesystem-intro" }
+                {
+                    "type": "link",
+                    "text": "OVERVIEW",
+                    "target": "fs-overview"
+                },
+                {
+                    "type": "link",
+                    "text": "PERSONNEL",
+                    "target": "fs-personnel"
+                },
+                {
+                    "type": "link",
+                    "text": "GALLERY",
+                    "target": "fs-gallery"
+                },
+                {
+                    "type": "link",
+                    "text": "MANIFEST",
+                    "target": "fs-manifest"
+                },
+                {
+                    "type": "button",
+                    "text": "‹ EXIT TO GUIDE",
+                    "target": "filesystem-intro"
+                }
             ]
         },
         {
@@ -1255,9 +1496,21 @@
             "title": "STATION OVERVIEW",
             "content": [
                 "# STATION OVERVIEW",
-                { "type": "text", "className": "notice", "text": "UPLINK........ ONLINE" },
-                { "type": "text", "className": "notice", "text": "ATMOSPHERE.... STABLE" },
-                { "type": "text", "className": "alert", "text": "SECURITY...... BREACH DETECTED" },
+                {
+                    "type": "text",
+                    "className": "notice",
+                    "text": "UPLINK........ ONLINE"
+                },
+                {
+                    "type": "text",
+                    "className": "notice",
+                    "text": "ATMOSPHERE.... STABLE"
+                },
+                {
+                    "type": "text",
+                    "className": "alert",
+                    "text": "SECURITY...... BREACH DETECTED"
+                },
                 "",
                 "All decks report **nominal** power draw. The *lower* ring remains",
                 "sealed pending a security sweep.",
@@ -1271,23 +1524,51 @@
             "id": "fs-personnel",
             "type": "screen",
             "content": [
-                { "type": "text", "className": "system", "text": "CREW ROSTER" },
+                {
+                    "type": "text",
+                    "className": "system",
+                    "text": "CREW ROSTER"
+                },
                 "Two crew are quartered on this deck. Records are current as of the",
                 "last synchronization. ARCHIVE is a subfolder; SEALED RECORD is",
                 "locked (SHIFT+ or CTRL+click it to open it anyway).",
                 "",
-                { "type": "link", "text": "MORLEY, D.", "target": "fs-person-a" },
-                { "type": "link", "text": "CHEN, R.", "target": "fs-person-b" },
-                { "type": "link", "text": "ARCHIVE", "target": "fs-archive" },
+                {
+                    "type": "link",
+                    "text": "MORLEY, D.",
+                    "target": "fs-person-a"
+                },
+                {
+                    "type": "link",
+                    "text": "CHEN, R.",
+                    "target": "fs-person-b"
+                },
+                {
+                    "type": "link",
+                    "text": "ARCHIVE",
+                    "target": "fs-archive"
+                },
                 {
                     "type": "link",
                     "text": "SEALED RECORD [A]",
                     "target": [
-                        { "type": "dialog", "target": "fsLockedDialog", "shiftKey": false },
-                        { "type": "link", "target": "fs-sealed", "shiftKey": true }
+                        {
+                            "type": "dialog",
+                            "target": "fsLockedDialog",
+                            "shiftKey": false
+                        },
+                        {
+                            "type": "link",
+                            "target": "fs-sealed",
+                            "shiftKey": true
+                        }
                     ]
                 },
-                { "type": "link", "text": "< BACK TO ROOT", "target": "file-system-demo" }
+                {
+                    "type": "link",
+                    "text": "< BACK TO ROOT",
+                    "target": "file-system-demo"
+                }
             ]
         },
         {
@@ -1295,11 +1576,23 @@
             "type": "filesystem",
             "title": "ARCHIVE",
             "content": [
-                { "type": "text", "className": "system", "text": "PERSONNEL ARCHIVE" },
+                {
+                    "type": "text",
+                    "className": "system",
+                    "text": "PERSONNEL ARCHIVE"
+                },
                 "Former crew. This is a \"filesystem\" screen linked from a file list,",
                 "so it opens here as a subfolder. BACKSPACE or the path bar goes up.",
-                { "type": "link", "text": "VOSS, K.", "target": "fs-archive-a" },
-                { "type": "link", "text": "OYELARAN, T.", "target": "fs-archive-b" }
+                {
+                    "type": "link",
+                    "text": "VOSS, K.",
+                    "target": "fs-archive-a"
+                },
+                {
+                    "type": "link",
+                    "text": "OYELARAN, T.",
+                    "target": "fs-archive-b"
+                }
             ]
         },
         {
@@ -1329,7 +1622,11 @@
             "type": "screen",
             "title": "SEALED RECORD",
             "content": [
-                { "type": "text", "className": "alert", "text": "SEALED RECORD // OVERRIDE ACCEPTED" },
+                {
+                    "type": "text",
+                    "className": "alert",
+                    "text": "SEALED RECORD // OVERRIDE ACCEPTED"
+                },
                 "",
                 "You SHIFT/CTRL+clicked a locked file. Its target array has a dialog for",
                 "a plain click and a { \"type\": \"link\", \"shiftKey\": true } entry,",
@@ -1366,7 +1663,12 @@
             "title": "STATION SCHEMATIC",
             "content": [
                 "Deck schematic, revision 4:",
-                { "type": "bitmap", "src": "img/ypsilon-map.png", "className": "luminosity", "scale": 0.5 },
+                {
+                    "type": "bitmap",
+                    "src": "img/ypsilon-map.png",
+                    "className": "luminosity",
+                    "scale": 0.5
+                },
                 "Recovered from the maintenance archive. Airlock states shown are",
                 "as of the last sweep and may be stale."
             ]
@@ -1378,7 +1680,7 @@
                 {
                     "type": "text",
                     "className": "alert",
-                    "text": "SECTION: DATA TABLES"
+                    "text": "8. DATA TABLES"
                 },
                 "",
                 "A table element prints a box-drawn database grid, one line at a time.",
@@ -1629,13 +1931,22 @@
                 "  \"rows\": [[\"001\", \"MORLEY\"], { \"cells\": [...], \"target\": \"screenId\", \"className\": \"alert\" }],",
                 "  \"sortable\": true, \"filter\": true, \"pageSize\": 8, \"border\": \"single | double | ascii | none\" }",
                 "",
-                "Rows can also be objects keyed by column key, a cell can be { \"text\", \"className\" },",
-                "and a row target can be any link target (screen id or [targets] array).",
+                "Columns are strings or { \"key\", \"label\", \"align\", \"width\" }. Rows are",
+                "arrays, { \"cells\", \"target\", \"className\" } objects, or objects keyed by",
+                "column key. A cell can be { \"text\", \"className\" }.",
+                "A row target is any link target (screen id or [targets] array).",
+                "Other options: sort { \"column\", \"direction\" }, footer, emptyText, and",
+                "speed (ms per printed line).",
                 "",
                 {
                     "type": "link",
-                    "text": "> NEXT: IMAGES",
-                    "target": "images"
+                    "text": "> NEXT: 9. FILE-SYSTEM SCREENS",
+                    "target": "filesystem-intro"
+                },
+                {
+                    "type": "link",
+                    "text": "> PREVIOUS: 7.4 ANIMATED GIFS",
+                    "target": "images-animated"
                 },
                 {
                     "type": "link",
@@ -1651,7 +1962,7 @@
                 {
                     "type": "text",
                     "className": "alert",
-                    "text": "SECTION: IMAGES"
+                    "text": "7. IMAGES"
                 },
                 "",
                 "A bitmap (or image) element draws a picture that resolves from big pixels to full detail.",
@@ -1709,28 +2020,44 @@
                     "fillWidth": true
                 },
                 "",
-                "Blend modes mix the image with what is behind it. Some look great on the dark",
-                "terminal; the darkening ones need a background color to show up.",
+                "Blend modes mix the image with what is behind it. Some work on the",
+                "dark terminal as they are; the darkening ones need a background color.",
                 "",
                 {
+                    "type": "text",
+                    "text": "IN THIS SECTION",
+                    "className": "system"
+                },
+                {
                     "type": "link",
-                    "text": "> BLEND MODES FOR THE DARK TERMINAL",
+                    "text": "> 7.1 BLEND MODES",
                     "target": "images-blend"
                 },
                 {
                     "type": "link",
-                    "text": "> DARKENING MODES + BACKGROUND",
+                    "text": "> 7.2 DARKENING MODES + BACKGROUNDS",
                     "target": "images-dark"
                 },
                 {
                     "type": "link",
-                    "text": "> BACKGROUND COLORS + COMBINED CLASSES",
+                    "text": "> 7.3 BACKGROUND COLORS + COMBINED CLASSES",
                     "target": "images-backdrops"
                 },
                 {
                     "type": "link",
-                    "text": "> ANIMATED GIF (\"animated\": true)",
+                    "text": "> 7.4 ANIMATED GIFS",
                     "target": "images-animated"
+                },
+                "",
+                {
+                    "type": "link",
+                    "text": "> NEXT: 7.1 BLEND MODES",
+                    "target": "images-blend"
+                },
+                {
+                    "type": "link",
+                    "text": "> PREVIOUS: 6.1 SCREEN FONT SIZE EXAMPLE",
+                    "target": "text-styles-screen"
                 },
                 {
                     "type": "link",
@@ -1745,8 +2072,8 @@
             "content": [
                 {
                     "type": "text",
-                    "className": "alert",
-                    "text": "IMAGES: BLEND MODES FOR THE DARK TERMINAL"
+                    "text": "7.1 BLEND MODES",
+                    "className": "alert"
                 },
                 "",
                 "These blend modes work straight on the terminal background.",
@@ -1849,12 +2176,12 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> NEXT: DARKENING MODES + BACKGROUND",
+                    "text": "> NEXT: 7.2 DARKENING MODES + BACKGROUNDS",
                     "target": "images-dark"
                 },
                 {
                     "type": "link",
-                    "text": "> BACK TO IMAGES",
+                    "text": "> PREVIOUS: 7. IMAGES",
                     "target": "images"
                 },
                 {
@@ -1870,8 +2197,8 @@
             "content": [
                 {
                     "type": "text",
-                    "className": "alert",
-                    "text": "IMAGES: DARKENING MODES + BACKGROUND"
+                    "text": "7.2 DARKENING MODES + BACKGROUNDS",
+                    "className": "alert"
                 },
                 "",
                 "On their own these modes leave the image almost black:",
@@ -1989,13 +2316,13 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> NEXT: BACKGROUND COLORS + COMBINED CLASSES",
+                    "text": "> NEXT: 7.3 BACKGROUND COLORS + COMBINED CLASSES",
                     "target": "images-backdrops"
                 },
                 {
                     "type": "link",
-                    "text": "> BACK TO IMAGES",
-                    "target": "images"
+                    "text": "> PREVIOUS: 7.1 BLEND MODES",
+                    "target": "images-blend"
                 },
                 {
                     "type": "link",
@@ -2010,8 +2337,8 @@
             "content": [
                 {
                     "type": "text",
-                    "className": "alert",
-                    "text": "IMAGES: BACKGROUND COLORS + COMBINED CLASSES"
+                    "text": "7.3 BACKGROUND COLORS + COMBINED CLASSES",
+                    "className": "alert"
                 },
                 "",
                 "\"background\" takes a theme color (fg, bg, alert, notice, emphasis, system)",
@@ -2115,13 +2442,13 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> NEXT: PROMPT BEHAVIOR",
-                    "target": "prompt-behavior"
+                    "text": "> NEXT: 7.4 ANIMATED GIFS",
+                    "target": "images-animated"
                 },
                 {
                     "type": "link",
-                    "text": "> BACK TO IMAGES",
-                    "target": "images"
+                    "text": "> PREVIOUS: 7.2 DARKENING MODES + BACKGROUNDS",
+                    "target": "images-dark"
                 },
                 {
                     "type": "link",
@@ -2136,7 +2463,7 @@
             "content": [
                 {
                     "type": "text",
-                    "text": "WHAT'S NEW IN PHOSPHOR v10.0",
+                    "text": "APPENDIX: CHANGES IN v10.0",
                     "className": "alert"
                 },
                 "",
@@ -2195,23 +2522,8 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> SEE DATA TABLES",
-                    "target": "data-tables"
-                },
-                {
-                    "type": "link",
-                    "text": "> SEE IMAGES + CLASS NAMES",
-                    "target": "images"
-                },
-                {
-                    "type": "link",
-                    "text": "> SEE FONT SIZES + CUSTOM COLORS",
-                    "target": "text-styles"
-                },
-                {
-                    "type": "link",
-                    "text": "> SEE THE FILE SYSTEM DEMO",
-                    "target": "filesystem-intro"
+                    "text": "> PREVIOUS: 13. FINAL CHECKLIST",
+                    "target": "final-checklist"
                 },
                 {
                     "type": "link",
@@ -2226,7 +2538,7 @@
             "content": [
                 {
                     "type": "text",
-                    "text": "MARKDOWN FORMATTING",
+                    "text": "5.2 MARKDOWN FORMATTING",
                     "className": "alert"
                 },
                 "",
@@ -2255,8 +2567,13 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> BACK TO ELEMENT TYPES",
-                    "target": "element-types"
+                    "text": "> NEXT: 5.3 TOGGLE, LIST + DROPDOWN STATES",
+                    "target": "state-behaviors"
+                },
+                {
+                    "type": "link",
+                    "text": "> PREVIOUS: 5.1 LIVE EXAMPLES OF EVERY ELEMENT",
+                    "target": "live-elements"
                 },
                 {
                     "type": "link",
@@ -2271,11 +2588,14 @@
             "content": [
                 {
                     "type": "text",
-                    "text": "TOGGLE / LIST / DROPDOWN BEHAVIORS",
+                    "text": "5.3 TOGGLE, LIST + DROPDOWN STATES",
                     "className": "alert"
                 },
                 "",
-                "A state can do more than change the text. Click each one:",
+                "A toggle, list or dropdown has a \"states\" array. The state with",
+                "\"active\": true is shown first; a list's states can also be plain",
+                "strings. Each state can do more than change the text:",
+                "",
                 "",
                 {
                     "type": "text",
@@ -2410,8 +2730,13 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> BACK TO ELEMENT TYPES",
-                    "target": "element-types"
+                    "text": "> NEXT: 6. TEXT STYLES",
+                    "target": "text-styles"
+                },
+                {
+                    "type": "link",
+                    "text": "> PREVIOUS: 5.2 MARKDOWN FORMATTING",
+                    "target": "markdown-demo"
                 },
                 {
                     "type": "link",
@@ -2435,7 +2760,7 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> BACK TO BEHAVIORS",
+                    "text": "> BACK TO 5.3 TOGGLE, LIST + DROPDOWN STATES",
                     "target": "state-behaviors"
                 },
                 {
@@ -2451,7 +2776,7 @@
             "content": [
                 {
                     "type": "text",
-                    "text": "PROMPT COMMAND ACTIONS",
+                    "text": "10.1 PROMPT COMMAND ACTIONS",
                     "className": "alert"
                 },
                 "",
@@ -2501,7 +2826,12 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> BACK TO PROMPT BEHAVIOR",
+                    "text": "> NEXT: 10.2 LOGIN OPTIONS",
+                    "target": "login-demo"
+                },
+                {
+                    "type": "link",
+                    "text": "> PREVIOUS: 10. PROMPTS + LOGINS",
                     "target": "prompt-behavior"
                 },
                 {
@@ -2517,10 +2847,19 @@
             "content": [
                 {
                     "type": "text",
-                    "text": "LOGIN OPTIONS",
+                    "text": "10.2 LOGIN OPTIONS",
                     "className": "alert"
                 },
                 "",
+                "A login element asks for a username, then a password. Properties:",
+                "- usernamePrompt / passwordPrompt: the text before each input",
+                "- usernameCaseSensitive / passwordCaseSensitive",
+                "- hideUsername / hidePassword: mask what is typed",
+                "- credentials: [{ \"username\", \"password\", \"target\" or \"action\" }]",
+                "- noMatchTarget or noMatchAction: where wrong credentials go",
+                "Ctrl + Shift + L submits the first credential, for testing.",
+                "",
+                "This login accepts:",
                 "- guest / guest ... a credential with a \"target\" screen",
                 "- help / help ..... a credential with an \"action\" (opens a dialog)",
                 "- anything else ... \"noMatchTarget\" sends you to a denied screen",
@@ -2552,8 +2891,13 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> BACK TO PROMPT BEHAVIOR",
-                    "target": "prompt-behavior"
+                    "text": "> NEXT: 11. LINKS, ACTIONS + DIALOGS",
+                    "target": "links-dialogs"
+                },
+                {
+                    "type": "link",
+                    "text": "> PREVIOUS: 10.1 PROMPT COMMAND ACTIONS",
+                    "target": "prompt-actions"
                 },
                 {
                     "type": "link",
@@ -2587,7 +2931,7 @@
             "content": [
                 {
                     "type": "text",
-                    "text": "PER-SCREEN TEXT SPEED",
+                    "text": "12.1 SCREEN TEXT SPEED",
                     "className": "alert"
                 },
                 "",
@@ -2602,7 +2946,12 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> BACK TO ADVANCED OPTIONS",
+                    "text": "> NEXT: 13. FINAL CHECKLIST",
+                    "target": "final-checklist"
+                },
+                {
+                    "type": "link",
+                    "text": "> PREVIOUS: 12. ADVANCED OPTIONS",
                     "target": "advanced-options"
                 },
                 {
@@ -2618,7 +2967,7 @@
             "content": [
                 {
                     "type": "text",
-                    "text": "IMAGES: ANIMATED GIF",
+                    "text": "7.4 ANIMATED GIFS",
                     "className": "alert"
                 },
                 "",
@@ -2635,8 +2984,13 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> BACK TO IMAGES",
-                    "target": "images"
+                    "text": "> NEXT: 8. DATA TABLES",
+                    "target": "data-tables"
+                },
+                {
+                    "type": "link",
+                    "text": "> PREVIOUS: 7.3 BACKGROUND COLORS + COMBINED CLASSES",
+                    "target": "images-backdrops"
                 },
                 {
                     "type": "link",
@@ -2651,9 +3005,63 @@
             "content": [
                 {
                     "type": "text",
-                    "text": "FONT SIZES + CUSTOM COLORS",
+                    "text": "6. TEXT STYLES",
                     "className": "alert"
                 },
+                "",
+                {
+                    "type": "text",
+                    "text": "[CLASS NAMES]  \"className\": space-separated classes, on any element",
+                    "className": "system"
+                },
+                {
+                    "type": "text",
+                    "text": "className: \"alert\"",
+                    "className": "alert"
+                },
+                {
+                    "type": "text",
+                    "text": "className: \"notice\"",
+                    "className": "notice"
+                },
+                {
+                    "type": "text",
+                    "text": "className: \"emphasis\"",
+                    "className": "emphasis"
+                },
+                {
+                    "type": "text",
+                    "text": "className: \"system\"",
+                    "className": "system"
+                },
+                "An element takes one color class. Layout classes can be added to it:",
+                {
+                    "type": "text",
+                    "text": "className: \"title\" (a centered, boxed heading)",
+                    "className": "title"
+                },
+                {
+                    "type": "text",
+                    "text": "className: \"center\"",
+                    "className": "center"
+                },
+                {
+                    "type": "text",
+                    "text": "className: \"small\"",
+                    "className": "small"
+                },
+                {
+                    "type": "text",
+                    "text": "className: \"underline\"",
+                    "className": "underline"
+                },
+                {
+                    "type": "text",
+                    "text": "className: \"alert center small\"",
+                    "className": "alert center small"
+                },
+                "\"inline\" makes a link only as wide as its text. Images have their",
+                "own classes (see 7. IMAGES).",
                 "",
                 {
                     "type": "text",
@@ -2681,11 +3089,6 @@
                 "Defaults: \"defaultFontSize\" on the module config, a screen or a",
                 "dialog. The closest setting wins: element, then screen or dialog,",
                 "then module. Sizes don't multiply.",
-                {
-                    "type": "link",
-                    "text": "> A SCREEN WITH defaultFontSize: 35",
-                    "target": "text-styles-screen"
-                },
                 {
                     "type": "link",
                     "text": "> A DIALOG WITH defaultFontSize: 19",
@@ -2718,9 +3121,25 @@
                 "or CONFIG > Custom Colors. Every element can then pick it, like alert.",
                 "",
                 {
+                    "type": "text",
+                    "text": "IN THIS SECTION",
+                    "className": "system"
+                },
+                {
                     "type": "link",
-                    "text": "> BACK TO ELEMENT TYPES",
-                    "target": "element-types"
+                    "text": "> 6.1 SCREEN FONT SIZE EXAMPLE",
+                    "target": "text-styles-screen"
+                },
+                "",
+                {
+                    "type": "link",
+                    "text": "> NEXT: 6.1 SCREEN FONT SIZE EXAMPLE",
+                    "target": "text-styles-screen"
+                },
+                {
+                    "type": "link",
+                    "text": "> PREVIOUS: 5.3 TOGGLE, LIST + DROPDOWN STATES",
+                    "target": "state-behaviors"
                 },
                 {
                     "type": "link",
@@ -2736,7 +3155,7 @@
             "content": [
                 {
                     "type": "text",
-                    "text": "defaultFontSize: 35",
+                    "text": "6.1 SCREEN FONT SIZE EXAMPLE",
                     "className": "alert"
                 },
                 "",
@@ -2751,8 +3170,18 @@
                 "",
                 {
                     "type": "link",
-                    "text": "> BACK TO FONT SIZES",
+                    "text": "> NEXT: 7. IMAGES",
+                    "target": "images"
+                },
+                {
+                    "type": "link",
+                    "text": "> PREVIOUS: 6. TEXT STYLES",
                     "target": "text-styles"
+                },
+                {
+                    "type": "link",
+                    "text": "> TABLE OF CONTENTS",
+                    "target": "hub"
                 }
             ]
         },
@@ -2875,35 +3304,34 @@
             "content": [
                 {
                     "type": "text",
-                    "className": "alert",
-                    "text": "SECTION: FINAL CHECKLIST"
+                    "text": "13. FINAL CHECKLIST",
+                    "className": "alert"
                 },
                 "",
-                "Before shipping your module:",
-                "- Verify all screen IDs are unique",
-                "- Verify all link/dialog/action targets resolve",
-                "- Preview full flow, including prompts and dialogs",
-                "- Confirm your Show in Menu choices in MY MODULES",
-                "- Validate module links from Modules and Library views",
-                "- Export JSON backup when stable",
-                "- Set your username (PROFILE) and credit co-authors (Edit Details)",
-                "- Check your module's Library page in Web View and Terminal View",
-                "",
-                {
-                    "type": "text",
-                    "className": "emphasis",
-                    "text": "Use this sample to build and publish modules."
-                },
+                "Before publishing a module:",
+                "- Every screen and dialog id is unique",
+                "- Every link, dialog and action target exists ([SCHEMA] shows them)",
+                "- PREVIEW the whole flow, including prompts, logins and dialogs",
+                "- Images load from a public address",
+                "- Export a JSON backup",
+                "- Visibility is set (private, unlisted or public) and co-authors",
+                "  are credited in Edit Details",
+                "- The module opens from its share link",
                 "",
                 {
                     "type": "link",
-                    "text": "> RESTART GUIDE",
+                    "text": "> NEXT: APPENDIX: CHANGES IN v10.0",
+                    "target": "whats-new"
+                },
+                {
+                    "type": "link",
+                    "text": "> PREVIOUS: 12.1 SCREEN TEXT SPEED",
+                    "target": "speed-demo"
+                },
+                {
+                    "type": "link",
+                    "text": "> TABLE OF CONTENTS",
                     "target": "hub"
-                },
-                {
-                    "type": "link",
-                    "text": "> PREVIOUS: ADVANCED OPTIONS",
-                    "target": "advanced-options"
                 }
             ]
         }

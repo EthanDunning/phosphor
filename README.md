@@ -82,7 +82,7 @@ On narrow screens these controls fold into a **MENU** button.
 | `Ctrl` + `Shift` + `L` | Bypass a login (submits its first credential) |
 | `Shift` or `Ctrl` + click (`Cmd` on a Mac), or press-and-hold | The alternate action on a link, toggle or list, where the module defines one |
 
-Shortcuts are ignored while you're typing in a prompt, login or text field. File-system screens and data tables have their own arrow-key navigation; **SUPPORT > HELP** (or the sample module's **KEYBOARD SHORTCUTS** page) lists everything.
+Shortcuts are ignored while you're typing in a prompt, login or text field. File-system screens and data tables have their own arrow-key navigation; **SUPPORT > HELP** (or the sample module's **1.1 KEYBOARD SHORTCUTS** page) lists everything.
 
 ### Built-in modules
 
@@ -272,7 +272,7 @@ Inside a file, a link or table row with a plain string target opens that screen 
 - **Layout** (`center`, `title`, `small`, `inline`): combine freely.
 - **Images** take one blend mode (`monochrome`, `screen`, `lighten`, `multiply`, `difference`, …) plus `footer`.
 
-The darkening blend modes turn images almost black on dark themes. Give the image a `background`, either a theme color (`fg`, `bg`, `alert`, …) or any CSS color, so the blend has something to mix with. The sample module's **IMAGES + CLASS NAMES** section shows every combination, and **FONT SIZES + CUSTOM COLORS** shows sizes and custom colors.
+The darkening blend modes turn images almost black on dark themes. Give the image a `background`, either a theme color (`fg`, `bg`, `alert`, …) or any CSS color, so the blend has something to mix with. The sample module's **7. IMAGES** section shows every combination, and **6. TEXT STYLES** shows class names, font sizes and custom colors.
 
 ### Loading your module
 
@@ -314,3 +314,5 @@ The terminal, Module Creator and JSON upload work with no backend. Accounts, mod
 ## License
 
 MIT. See [LICENSE](LICENSE). Original project © Breon Halling.
+
+Claude was used to check for security vulnerabilities.

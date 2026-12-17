@@ -71,6 +71,7 @@ import {
 } from "../../lib/preferences";
 import { getModulesBrowserUrl, getTerminalAppUrl } from "../../lib/routes";
 import { isTypingContext } from "../../lib/terminalInput";
+import { isAltActionEvent } from "../../lib/modifierKeys";
 import type { MainframePhase } from "../MainframeGame/shared";
 
 const CUSTOM_SCRIPTS_STORAGE_KEY = "phosphor:custom-scripts:v1";
@@ -3387,10 +3388,10 @@ class App extends Component<any, AppState> {
                                         }
                                         title={activeTheme.id === "custom"
                                             ? undefined
-                                            : "Shift-click to copy the current theme's colors into CUSTOM"}
+                                            : "Shift- or Ctrl-click to copy the current theme's colors into CUSTOM"}
                                         onClick={(event) => {
                                             if (activeTheme.id !== "custom") {
-                                                this._handleThemeSelect("custom", event.shiftKey);
+                                                this._handleThemeSelect("custom", isAltActionEvent(event));
                                                 return;
                                             }
                                             this._handleCustomThemeEditorToggle();
@@ -3741,10 +3742,10 @@ class App extends Component<any, AppState> {
                                                         }
                                                         title={activeTheme.id === "custom"
                                                             ? undefined
-                                                            : "Shift-click to copy the current theme's colors into CUSTOM"}
+                                                            : "Shift- or Ctrl-click to copy the current theme's colors into CUSTOM"}
                                                         onClick={(event) => {
                                                             if (activeTheme.id !== "custom") {
-                                                                this._handleThemeSelect("custom", event.shiftKey);
+                                                                this._handleThemeSelect("custom", isAltActionEvent(event));
                                                                 return;
                                                             }
                                                             this._handleCustomThemeEditorToggle();
